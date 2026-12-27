@@ -45,29 +45,6 @@
         :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
         .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* ---------- Front door ---------- */
-        #door { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; transition: opacity .35s .55s; }
-        .door-art { flex: 1; min-height: 0; position: relative; overflow: hidden; }
-        .door-art img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 70%; display: block; }
-        .puff { position: absolute; bottom: -10%; width: 34vmax; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .6), transparent); animation: rise 11s linear infinite; opacity: 0; }
-        .puff:nth-of-type(1) { left: 4%; }
-        .puff:nth-of-type(2) { left: 38%; animation-delay: -4s; animation-duration: 14s; }
-        .puff:nth-of-type(3) { left: 66%; animation-delay: -8s; animation-duration: 12s; }
-        @keyframes rise { 0% { transform: translateY(20%) scale(.6); opacity: 0; } 25% { opacity: .85; } 100% { transform: translateY(-120%) scale(1.5); opacity: 0; } }
-        .pool { position: relative; background: var(--paper); border-top: 1px solid var(--line); padding: 28px max(24px, 6vw) max(32px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: end; justify-content: space-between; }
-        .pool::after { content: ''; position: absolute; inset: 0 0 auto; height: 100vh; background: var(--paper); transform: translateY(100vh); z-index: 1; transition: transform .6s cubic-bezier(.6, 0, .2, 1); }
-        #door.open { opacity: 0; pointer-events: none; }
-        #door.open .pool::after { transform: translateY(-80vh); height: 200vh; }
-        .pool h1 { font: 500 clamp(28px, 4.6vw, 60px)/1.15 var(--body); letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
-        .pool form { flex: 1 1 280px; min-width: 0; max-width: 420px; }
-        .pool label { display: block; margin-bottom: 8px; color: var(--muted); }
-        .pw { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 5px; }
-        .pw input { flex: 1; width: 0; min-width: 0; border: 0; background: none; padding: 0 14px; font-size: 18px; color: var(--ink); outline: none; }
-        .pw:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-        .pw.no { animation: shake .35s; }
-        @keyframes shake { 25% { transform: translateX(-8px); } 60% { transform: translateX(6px); } }
-        .err { min-height: 22px; margin-top: 8px; color: var(--red); }
-
         /* ---------- Buttons ---------- */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 3px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, transform .1s; }
         .btn:active, .fab:active { transform: scale(.96); }
@@ -221,6 +198,8 @@
         /* ---------- Dialogs ---------- */
         dialog { background: var(--paper); margin: auto; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; border: 0; border-radius: 3px; padding: 24px; color: var(--ink); }
         dialog::backdrop { background: rgb(42 37 32 / .6); }
+        .engraving { display: block; width: 100%; height: auto; margin-bottom: 18px; border-radius: 3px; }
+        #about-dlg .x { background: var(--paper); }
         dialog h2 { font: 500 24px/1.15 var(--body); padding-right: 48px; text-wrap: balance; }
         dialog > p, dialog form > p { margin-top: 12px; }
         .x { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 3px; }
@@ -258,35 +237,15 @@
             .sheet[data-snap=half] .crawl { display: flex; align-items: center; justify-content: space-between; }
             .sheet[data-snap=half] :is(.crawl ol, .crawl header button), .sheet[data-snap=peek] .crawl { display: none; }
             .sheet[data-snap=half] .crawl .btn { width: auto; padding: 0 14px; }
-            .door-art img { object-position: 22% 100%; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-            .puff { display: none; }
         }
     </style>
 </head>
 <body>
-    <div id="door">
-        <div class="door-art">
-            <img src="bath.jpg" alt="A hand-coloured engraving of bathers splashing, drinking and gossiping in the baths at Aachen">
-            <i class="puff"></i><i class="puff"></i><i class="puff"></i>
-        </div>
-        <div class="pool">
-            <h1>Codex<br>Shvitzorum</h1>
-            <form id="door-form">
-                <label for="password-input">What's the word?</label>
-                <div class="pw">
-                    <input type="password" id="password-input" placeholder="Password" autocomplete="current-password" aria-describedby="door-err" required>
-                    <button class="btn hot">Get in</button>
-                </div>
-                <p class="err" id="door-err" role="alert"></p>
-            </form>
-        </div>
-    </div>
-
-    <div id="app" inert>
+    <div id="app">
         <header class="top">
             <div class="brand">
                 <h1>Codex Shvitzorum</h1>
@@ -329,6 +288,7 @@
 
     <dialog id="about-dlg" aria-labelledby="about-h">
         <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <img class="engraving" src="bath.jpg" width="1372" height="798" loading="lazy" alt="A hand-coloured engraving of bathers splashing, drinking and gossiping in the baths at Aachen">
         <h2 id="about-h">About the Codex</h2>
         <p>A curated guide to the world's finest bathhouses, saunas, hammams and onsens, for those who appreciate the ritual of bathing.</p>
         <p>Only bath houses your community deserves to bathe in.</p>
@@ -341,7 +301,7 @@
         <h2 id="world-h">The world is restricted</h2>
         <form id="world-form">
             <p>Ask your loyal banchik for access.</p>
-            <label class="field"><span>Second password</span><input type="password" id="world-pw" autocomplete="off" required></label>
+            <label class="field"><span>Password</span><input type="password" id="world-pw" autocomplete="off" required></label>
             <p class="is-shut" id="world-err" role="alert"></p>
             <button type="submit" class="btn hot">Unlock the world</button>
         </form>
@@ -419,8 +379,7 @@
         // ---------------------------------------------------------------
         const GOOGLE_MAPS_API_KEY = '';
 
-        // Password hash (SHA-256 of 'shvitz')
-        const PASSWORD_HASH = 'ebbfe519cebbbb572da632ae0263eeac94b828b4e27a3e55f271242060580df6';
+        // Unlocks the World tab
         const WORLD_PASSWORD = 'moist';
         const CONTACT_EMAIL = 'hello@codexshvitzorum.com';
 
@@ -1523,40 +1482,7 @@
             startMap().catch(err => { console.error(err); toast('The map didn’t load. The list still works.'); });
         }
 
-        // ---------- Front door ----------
-        async function sha256(text) {
-            const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-            return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function enter() {
-            $('#app').inert = false;
-            setup();
-        }
-
-        if (store.get('shvitzDoor', '') === PASSWORD_HASH) {
-            $('#door').remove();
-            enter();
-        } else {
-            $('#password-input').focus();
-            $('#door-form').onsubmit = async e => {
-                e.preventDefault();
-                const input = $('#password-input'), hash = await sha256(input.value);
-                if (hash !== PASSWORD_HASH) {
-                    $('#door-err').textContent = 'Wrong word. Ask a friend who sweats.';
-                    $('.pw').classList.remove('no');
-                    void $('.pw').offsetWidth;
-                    $('.pw').classList.add('no');
-                    input.value = '';
-                    return input.focus();
-                }
-                store.set('shvitzDoor', PASSWORD_HASH);
-                input.blur();
-                enter();
-                $('#door').classList.add('open');
-                setTimeout(() => $('#door').remove(), 1000);
-            };
-        }
+        setup();
     </script>
 </body>
 </html>
