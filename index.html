@@ -83,7 +83,6 @@
         .cities button { flex: 1; min-height: 40px; border-radius: 3px; color: var(--muted); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 5px; }
         .cities button:hover { color: var(--ink); }
         .cities button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-        .cities .icon { width: 14px; height: 14px; }
 
         #map { grid-area: 1 / 2 / 3 / 3; background: var(--wash); z-index: 0; }
         .sheet { grid-area: 2 / 1; min-height: 0; background: var(--paper); display: flex; flex-direction: column; z-index: 4; }
@@ -327,17 +326,6 @@
         <p class="links"><a href="https://x.com/synchroaphasia" target="_blank" rel="noopener">Maintained by (PT)</a><a href="mailto:hello@codexshvitzorum.com">Contact</a></p>
     </dialog>
 
-    <dialog id="world-dlg" aria-labelledby="world-h">
-        <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
-        <h2 id="world-h">The world is restricted</h2>
-        <form id="world-form">
-            <p>Ask your loyal banchik for access.</p>
-            <label class="field"><span>Password</span><input type="password" id="world-pw" autocomplete="off" required></label>
-            <p class="is-shut" id="world-err" role="alert"></p>
-            <button type="submit" class="btn hot">Unlock the world</button>
-        </form>
-    </dialog>
-
     <dialog id="add-dlg" aria-labelledby="add-h">
         <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
         <h2 id="add-h">Contribute to the Codex</h2>
@@ -378,7 +366,6 @@
         <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
         <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0112 6.6 4.6 4.6 0 0120.500 9c0 6-8.500 11-8.500 11z"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
         <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
         <symbol id="i-ladle" viewBox="0 0 24 24"><path d="M3 12h11a5.500 5.500 0 01-11 0zM14 12l7-8"/></symbol>
         <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H16a3.300 3.300 0 000-6.500H8a3.300 3.300 0 010-6.500h7.500"/></symbol>
@@ -410,8 +397,6 @@
         // ---------------------------------------------------------------
         const GOOGLE_MAPS_API_KEY = '';
 
-        // Unlocks the World tab
-        const WORLD_PASSWORD = 'moist';
         const CONTACT_EMAIL = 'hello@codexshvitzorum.com';
 
         // Supabase REST API (community notes)
@@ -710,7 +695,6 @@
         const state = {
             city: 'london', q: '', near: false, open: false, saved: false, been: false, kind: null,
             selected: null, me: null,
-            worldOpen: store.get('shvitzWorld', false),
             favs: new Set(store.get('shvitzFavorites', [])),   // names; same key as the previous version
             visits: store.get('shvitzVisits', {}),             // name -> ISO date
             crawl: store.get('shvitzCrawl', []).filter(byId)   // ids
@@ -1096,7 +1080,6 @@
 
         // ---------- City ----------
         function setCity(city) {
-            if (city === 'world' && !state.worldOpen) { $('#world-dlg').showModal(); return; }
             state.city = city;
             resetFilters();
             hideDetail();
@@ -1108,13 +1091,7 @@
         }
 
         function renderCities() {
-            document.querySelectorAll('.cities button').forEach(b => {
-                b.setAttribute('aria-pressed', b.dataset.city === state.city);
-                if (b.dataset.city === 'world') {
-                    b.innerHTML = 'World' + (state.worldOpen ? '' : icon('i-lock'));
-                    b.setAttribute('aria-label', state.worldOpen ? 'World' : 'World, locked');
-                }
-            });
+            document.querySelectorAll('.cities button').forEach(b => b.setAttribute('aria-pressed', b.dataset.city === state.city));
         }
 
         // ---------- Detail ----------
@@ -1493,18 +1470,6 @@
                     if (e.target.closest('[data-close]') || (e.target === d && outside)) d.close();
                 });
             });
-            $('#world-form').onsubmit = e => {
-                e.preventDefault();
-                const input = $('#world-pw'), ok = input.value === WORLD_PASSWORD;
-                input.value = '';
-                $('#world-err').textContent = ok ? '' : 'Not that one.';
-                if (!ok) return input.focus();
-                state.worldOpen = true;
-                store.set('shvitzWorld', true);
-                $('#world-dlg').close();
-                setCity('world');
-            };
-
             setupSheet();
             setupContribute();
             renderCities();
