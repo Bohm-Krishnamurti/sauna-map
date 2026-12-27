@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f3ed">
     <title>Codex Shvitzorum</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSJ6T2MZ63"></script>
@@ -12,1075 +13,410 @@
       gtag('js', new Date());
       gtag('config', 'G-FSJ6T2MZ63');
     </script>
-    <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cartodb-basemaps-a.global.ssl.fastly.net">
-    <link rel="dns-prefetch" href="https://cartodb-basemaps-b.global.ssl.fastly.net">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-          crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-            background: #f7f3ed;
-            color: #2a2520;
-            overflow: hidden;
-        }
-
-        #password-screen {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: #f7f3ed;
-        }
-
-        #password-form {
-            text-align: center;
-            max-width: 600px;
-            padding: 40px;
-        }
-
-        .landing-image {
-            width: 560px;
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 32px;
-            opacity: 0.9;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        #password-form h2 {
-            font-size: 14px;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #2a2520;
-            margin-bottom: 48px;
-        }
-
-        #password-input {
-            width: 100%;
-            padding: 12px 0;
-            border: none;
-            border-bottom: 1px solid #2a2520;
-            font-size: 16px;
-            font-family: 'EB Garamond', Georgia, serif;
-            background: transparent;
-            color: #2a2520;
-            text-align: center;
-            letter-spacing: 0.1em;
-        }
-
-        #password-input:focus {
-            outline: none;
-            border-bottom-width: 2px;
-        }
-
-        #password-input::placeholder {
-            color: #999;
-        }
-
-        button {
-            margin-top: 32px;
-            padding: 12px 48px;
-            background: #2a2520;
-            color: #f7f3ed;
-            border: none;
-            font-size: 12px;
-            font-family: 'EB Garamond', Georgia, serif;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background: #4a4540;
-        }
-
-        .error {
-            color: #8b4513;
-            margin-top: 24px;
-            font-size: 13px;
-            font-style: italic;
-            display: none;
-        }
-
-        #map-screen {
-            display: none;
-            height: 100vh;
-            flex-direction: column;
-        }
-
-        #map-header {
-            background: #f7f3ed;
-            padding: 16px 32px;
-            border-bottom: 1px solid #d9d0c3;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header-left h1 {
-            font-size: 13px;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin: 0;
-        }
-
-        .header-left p {
-            font-size: 12px;
-            color: #666;
-            letter-spacing: 0.1em;
-            margin: 4px 0 0 0;
-        }
-
-        .maintained-by {
-            font-size: 9px;
-            color: #999;
-            margin-left: 12px;
-        }
-
-        .maintained-by a {
-            color: #999;
-            text-decoration: none;
-        }
-
-        .maintained-by a:hover {
-            color: #2a2520;
-        }
-
-        .header-controls {
-            display: flex;
-            gap: 8px;
-        }
-
-        .header-btn {
-            padding: 8px 16px;
-            background: #f7f3ed;
-            color: #2a2520;
-            border: 1px solid #d9d0c3;
-            font-size: 11px;
-            font-family: 'EB Garamond', Georgia, serif;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            margin: 0;
-        }
-
-        .header-btn:hover {
-            border-color: #2a2520;
-        }
-
-        .header-btn.active {
-            background: #2a2520;
-            color: #f7f3ed;
-            border-color: #2a2520;
-        }
-
-        .city-selector {
-            display: flex;
-            border: 1px solid #d9d0c3;
-            margin-right: 8px;
-        }
-
-        .city-dropdown {
-            display: none;
-            padding: 8px 12px;
-            font-family: 'EB Garamond', Georgia, serif;
-            font-size: 12px;
-            border: 1px solid #d9d0c3;
-            background: #f7f3ed;
-            color: #2a2520;
-            cursor: pointer;
-        }
-
-        #mobile-locate-btn {
-            display: none;
-            position: absolute;
-            top: 90px;
-            left: 10px;
-            z-index: 1000;
-            padding: 8px 12px;
-            background: #f7f3ed;
-            border: 1px solid #d9d0c3;
-            font-family: 'EB Garamond', Georgia, serif;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .city-btn {
-            padding: 6px 12px;
-            background: transparent;
-            border: none;
-            font-size: 11px;
-            font-family: 'EB Garamond', Georgia, serif;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            color: #6b6156;
-            margin: 0;
-            transition: all 0.2s;
-        }
-
-        .city-btn:not(:last-child) {
-            border-right: 1px solid #d9d0c3;
-        }
-
-        .city-btn:hover {
-            color: #2a2520;
-        }
-
-        .city-btn.active {
-            background: #2a2520;
-            color: #f7f3ed;
-        }
-
-        .country-tag {
-            font-size: 11px;
-            color: #6b6156;
-            background: #ebe5db;
-            padding: 3px 8px;
-            margin-left: 8px;
-        }
-
-        #list-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        #list-view {
-            flex: 1;
-            overflow-y: auto;
-            background: #f7f3ed;
-            padding: 0;
-        }
-
-        .list-item {
-            padding: 20px 32px;
-            border-bottom: 1px solid #d9d0c3;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .list-item:hover {
-            background: #efe9e0;
-        }
-
-        .list-item h3 {
-            font-size: 16px;
-            font-weight: 500;
-            margin: 0 0 6px 0;
-        }
-
-        .list-item .list-address {
-            font-size: 13px;
-            color: #6b6156;
-            margin: 0 0 4px 0;
-        }
-
-        .list-item .list-hours {
-            font-size: 12px;
-            color: #2a2520;
-            display: inline-block;
-            padding: 4px 8px;
-            background: #ebe5db;
-            margin-top: 8px;
-        }
-
-        .list-item .list-distance {
-            font-size: 12px;
-            color: #6b6156;
-            margin-left: 8px;
-        }
-
-        .list-item .open-now {
-            font-size: 11px;
-            color: #2d6a4f;
-            background: #d8f3dc;
-            padding: 3px 8px;
-            margin-left: 8px;
-            font-weight: 500;
-        }
-
-        .list-item .closed-now {
-            font-size: 11px;
-            color: #9d4040;
-            background: #f8d7da;
-            padding: 3px 8px;
-            margin-left: 8px;
-        }
-
-        .popup-inner .directions-link {
-            display: inline-block;
-            font-size: 12px;
-            color: #2a2520;
-            text-decoration: none;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border-bottom: 1px solid #2a2520;
-            padding-bottom: 2px;
-            margin-left: 16px;
-        }
-
-        .popup-inner .open-badge {
-            display: inline-block;
-            font-size: 11px;
-            color: #2d6a4f;
-            background: #d8f3dc;
-            padding: 4px 10px;
-            margin-bottom: 12px;
-        }
-
-        .popup-inner .closed-badge {
-            display: inline-block;
-            font-size: 11px;
-            color: #9d4040;
-            background: #f8d7da;
-            padding: 4px 10px;
-            margin-bottom: 12px;
-        }
-
-        .sort-controls {
-            display: flex;
-            gap: 8px;
-            padding: 12px 32px;
-            background: #efe9e0;
-            border-bottom: 1px solid #d9d0c3;
-        }
-
-        .sort-btn {
-            padding: 6px 12px;
-            background: transparent;
-            color: #6b6156;
-            border: 1px solid #d9d0c3;
-            font-size: 11px;
-            font-family: 'EB Garamond', Georgia, serif;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            margin: 0;
-        }
-
-        .sort-btn.active {
-            background: #2a2520;
-            color: #f7f3ed;
-            border-color: #2a2520;
-        }
-
-        .favorite-btn {
-            background: none;
-            border: none;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 0;
-            margin: 0;
-            line-height: 1;
-            opacity: 0.4;
-            transition: opacity 0.2s;
-        }
-
-        .favorite-btn:hover {
-            opacity: 0.7;
-        }
-
-        .favorite-btn.favorited {
-            opacity: 1;
-            color: #c44;
-        }
-
-        .popup-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .popup-header h3 {
-            flex: 1;
-        }
-
-        .price-tag {
-            font-size: 12px;
-            color: #6b6156;
-            background: #ebe5db;
-            padding: 3px 8px;
-            margin-left: 8px;
-            font-weight: 500;
-        }
-
-        .list-item .list-favorite {
-            float: right;
-            font-size: 18px;
-            opacity: 0.3;
-        }
-
-        .list-item .list-favorite.favorited {
-            opacity: 1;
-            color: #c44;
-        }
-
-        .list-item .list-link {
-            font-size: 11px;
-            color: #2a2520;
-            text-decoration: none;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border-bottom: 1px solid #2a2520;
-            margin-left: 12px;
-        }
-
-        .user-marker {
-            width: 16px;
-            height: 16px;
-            background: #8b5a2b;
-            border-radius: 50%;
-            border: 3px solid #f7f3ed;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-        }
-
-        #map {
-            flex: 1;
-            width: 100%;
-            background: #ebe5db;
-        }
-
-        /* Minimal Leaflet overrides */
-        .leaflet-container {
-            background: #ebe5db;
-            font-family: 'EB Garamond', Georgia, serif;
-        }
-
-        .leaflet-popup-content-wrapper {
-            background: #f7f3ed;
-            color: #2a2520;
-            border-radius: 0;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-            padding: 0;
-        }
-
-        .leaflet-popup-tip {
-            background: #f7f3ed;
-        }
-
-        .leaflet-popup-close-button {
-            color: #2a2520 !important;
-            font-size: 20px !important;
-            padding: 8px 10px !important;
-        }
-
-        .leaflet-popup-content {
-            margin: 0;
-            min-width: 260px;
-            max-width: 300px;
-        }
-
-        .popup-inner {
-            padding: 20px 24px;
-        }
-
-        .popup-inner h3 {
-            font-size: 18px;
-            font-weight: 500;
-            margin: 0 0 8px 0;
-            line-height: 1.3;
-        }
-
-        .popup-inner .address {
-            font-size: 13px;
-            color: #6b6156;
-            margin: 0 0 8px 0;
-            line-height: 1.5;
-        }
-
-        .popup-inner .hours {
-            font-size: 12px;
-            color: #2a2520;
-            margin: 0 0 16px 0;
-            padding: 6px 10px;
-            background: #ebe5db;
-            display: inline-block;
-        }
-
-        .popup-inner a.website-link {
-            display: inline-block;
-            font-size: 12px;
-            color: #2a2520;
-            text-decoration: none;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border-bottom: 1px solid #2a2520;
-            padding-bottom: 2px;
-            transition: opacity 0.2s;
-        }
-
-        .popup-inner a.website-link:hover {
-            opacity: 0.6;
-        }
-
-        .notes-section {
-            border-top: 1px solid #d9d0c3;
-            padding: 16px 24px;
-            background: #efe9e0;
-        }
-
-        .notes-section label {
-            display: block;
-            font-size: 11px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: #6b6156;
-            margin-bottom: 12px;
-        }
-
-        .notes-list {
-            max-height: 150px;
-            overflow-y: auto;
-            margin-bottom: 16px;
-        }
-
-        .shared-note {
-            padding: 10px 12px;
-            background: #f7f3ed;
-            margin-bottom: 8px;
-            border-left: 3px solid #d9d0c3;
-        }
-
-        .shared-note .note-text {
-            font-size: 14px;
-            line-height: 1.5;
-            margin: 0 0 6px 0;
-            color: #2a2520;
-        }
-
-        .shared-note .note-meta {
-            font-size: 11px;
-            color: #8b8278;
-            margin: 0;
-            font-style: italic;
-        }
-
-        .no-notes {
-            font-size: 13px;
-            color: #8b8278;
-            font-style: italic;
-            margin: 0;
-        }
-
-        .add-note-form {
-            border-top: 1px solid #d9d0c3;
-            padding-top: 12px;
-        }
-
-        .author-input {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #d9d0c3;
-            font-family: 'EB Garamond', Georgia, serif;
-            font-size: 13px;
-            background: #f7f3ed;
-            margin-bottom: 8px;
-        }
-
-        .note-input {
-            width: 100%;
-            min-height: 60px;
-            padding: 10px 12px;
-            border: 1px solid #d9d0c3;
-            font-family: 'EB Garamond', Georgia, serif;
-            font-size: 14px;
-            line-height: 1.5;
-            resize: vertical;
-            background: #f7f3ed;
-        }
-
-        .author-input:focus,
-        .note-input:focus {
-            outline: none;
-            border-color: #2a2520;
-        }
-
-        .notes-section .save-note {
-            margin-top: 10px;
-            padding: 8px 20px;
-            font-size: 11px;
-            background: #2a2520;
-            color: #f7f3ed;
-        }
-
-        .notes-section .note-saved {
-            display: none;
-            margin-top: 10px;
-            font-size: 12px;
-            font-style: italic;
-            color: #2d6a4f;
-        }
-
-        /* Leaflet controls */
-        .leaflet-control-zoom a {
-            background: #f7f3ed !important;
-            color: #2a2520 !important;
-            border: 1px solid #d9d0c3 !important;
-            border-radius: 0 !important;
-            width: 32px !important;
-            height: 32px !important;
-            line-height: 30px !important;
-            font-size: 16px !important;
-        }
-
-        .leaflet-control-zoom a:hover {
-            background: #ebe5db !important;
-        }
-
-        .leaflet-control-zoom {
-            border: none !important;
-            box-shadow: none !important;
-        }
-
-        .leaflet-control-attribution {
-            background: rgba(247,243,237,0.9) !important;
-            font-size: 10px;
-            font-family: 'EB Garamond', Georgia, serif;
-        }
-
-        .leaflet-control-attribution a {
-            color: #6b6156 !important;
-        }
-
-        /* Custom marker */
-        .custom-marker {
-            width: 12px;
-            height: 12px;
-            background: #2a2520;
-            border-radius: 50%;
-            border: 2px solid #f7f3ed;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-        }
-
-        /* Add Bathhouse Button */
-        #add-sauna-btn {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            background: #2a2520;
-            color: #f7f3ed;
-            border: none;
-            padding: 14px 28px;
-            font-size: 11px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            cursor: pointer;
-            z-index: 1000;
-            font-family: 'EB Garamond', Georgia, serif;
-            transition: background 0.2s;
-        }
-
-        #add-sauna-btn:hover {
-            background: #4a4540;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(247,243,237,0.95);
-            overflow-y: auto;
-        }
-
-        .modal-content {
-            background: #f7f3ed;
-            margin: 60px auto;
-            padding: 48px;
-            max-width: 520px;
-            border: 1px solid #d9d0c3;
-        }
-
-        .modal-content h2 {
-            font-size: 13px;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .modal-content > p {
-            font-size: 15px;
-            color: #6b6156;
-            margin-bottom: 36px;
-            line-height: 1.6;
-        }
-
-        .close {
-            float: right;
-            font-size: 28px;
-            font-weight: 300;
-            cursor: pointer;
-            color: #2a2520;
-            line-height: 1;
-        }
-
-        .close:hover {
-            opacity: 0.6;
-        }
-
-        .form-group {
-            margin-bottom: 28px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 11px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: #6b6156;
-            margin-bottom: 10px;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d9d0c3;
-            font-size: 15px;
-            font-family: 'EB Garamond', Georgia, serif;
-            background: #f7f3ed;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #2a2520;
-        }
-
-        .form-group textarea {
-            min-height: 100px;
-            resize: vertical;
-            line-height: 1.6;
-        }
-
-        .form-group small {
-            display: block;
-            color: #8b8278;
-            margin-top: 6px;
-            font-size: 13px;
-            font-style: italic;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            margin-top: 12px;
-        }
-
-        .success-message {
-            background: #2a2520;
-            color: #f7f3ed;
-            padding: 16px 20px;
-            margin-bottom: 24px;
-            display: none;
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            #map-header {
-                padding: 12px 16px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-
-            .header-left {
-                text-align: center;
-            }
-
-            #map-header h1 {
-                font-size: 12px;
-            }
-
-            .header-left p {
-                font-size: 11px;
-            }
-
-            .maintained-by {
-                display: block;
-                margin-left: 0;
-                margin-top: 4px;
-            }
-
-            .header-controls {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 6px;
-            }
-
-            .city-selector {
-                display: none;
-            }
-
-            .city-dropdown {
-                display: block;
-                flex: 1;
-            }
-
-            .header-btn {
-                padding: 8px 12px;
-                font-size: 10px;
-            }
-
-            #locate-btn {
-                display: none;
-            }
-
-            #mobile-locate-btn {
-                display: block;
-            }
-
-            #add-sauna-btn {
-                bottom: 16px;
-                right: 16px;
-                padding: 10px 14px;
-                font-size: 11px;
-            }
-
-            .modal-content {
-                margin: 10px;
-                padding: 24px 20px;
-                max-height: 90vh;
-                overflow-y: auto;
-            }
-
-            #password-form {
-                padding: 20px;
-            }
-
-            .landing-image {
-                width: 280px;
-            }
-
-            .list-item {
-                padding: 16px 20px;
-            }
-
-            .sort-controls {
-                padding: 10px 16px;
-                gap: 8px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .sort-btn {
-                font-size: 11px;
-                padding: 6px 10px;
-            }
-
-            .popup-inner {
-                min-width: 200px;
-            }
-
-            .popup-inner h3 {
-                font-size: 15px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .header-btn {
-                padding: 6px 10px;
-                font-size: 9px;
-            }
-
-            .city-dropdown {
-                font-size: 11px;
-                padding: 6px 10px;
-            }
-
-            #map-header h1 {
-                font-size: 11px;
-                letter-spacing: 0.15em;
-            }
-
-            #add-sauna-btn {
-                padding: 8px 12px;
-                font-size: 10px;
-            }
+        /* The Codex palette: warm paper, brown ink, EB Garamond */
+        :root {
+            --paper: #f7f3ed;
+            --card: #fdfbf8;
+            --wash: #efe9e0;
+            --line: #d9d0c3;
+            --ink: #2a2520;
+            --ink-2: #4a4540;
+            --muted: #6b6156;
+            --green: #2d6a4f;
+            --red: #9d4040;
+            --body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            --sheet-h: 46dvh;
+            color-scheme: light;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; }
+        body { font: 400 18px/1.4 var(--body); color: var(--ink); background: var(--wash); -webkit-tap-highlight-color: transparent; }
+        button, input, textarea, select { font: inherit; color: inherit; }
+        button { background: none; border: 0; cursor: pointer; }
+        a { color: inherit; }
+        ul { list-style: none; }
+        svg { display: block; flex: none; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+        .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ---------- Front door ---------- */
+        #door { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; transition: opacity .35s .55s; }
+        .door-art { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+        .door-art img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 70%; display: block; }
+        .puff { position: absolute; bottom: -10%; width: 34vmax; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .6), transparent); animation: rise 11s linear infinite; opacity: 0; }
+        .puff:nth-of-type(1) { left: 4%; }
+        .puff:nth-of-type(2) { left: 38%; animation-delay: -4s; animation-duration: 14s; }
+        .puff:nth-of-type(3) { left: 66%; animation-delay: -8s; animation-duration: 12s; }
+        @keyframes rise { 0% { transform: translateY(20%) scale(.6); opacity: 0; } 25% { opacity: .85; } 100% { transform: translateY(-120%) scale(1.5); opacity: 0; } }
+        .pool { position: relative; background: var(--paper); border-top: 1px solid var(--line); padding: 28px max(24px, 6vw) max(32px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
+        .pool::after { content: ''; position: absolute; inset: 0 0 auto; height: 100vh; background: var(--paper); transform: translateY(100vh); z-index: 1; transition: transform .6s cubic-bezier(.6, 0, .2, 1); }
+        #door.open { opacity: 0; pointer-events: none; }
+        #door.open .pool::after { transform: translateY(-80vh); height: 200vh; }
+        .pool h1 { font: 500 clamp(28px, 4.6vw, 60px)/1.15 var(--body); letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
+        .pool p { margin-top: 10px; font-size: 20px; color: var(--muted); max-width: 34em; }
+        .pool .btn { min-height: 56px; padding: 0 40px; font-size: 21px; }
+
+        /* ---------- Buttons ---------- */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 3px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, transform .1s; }
+        .btn:active, .fab:active { transform: scale(.96); }
+        .btn.hot { background: var(--ink); color: var(--paper); }
+        .btn.hot:hover { background: var(--ink-2); }
+        .btn.soft { background: var(--wash); }
+        .btn.soft:hover { background: var(--line); }
+        .btn.on { background: var(--green); color: #fff; }
+        .btn:disabled { opacity: .5; cursor: default; }
+
+        /* ---------- App frame ---------- */
+        #app { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / 420px minmax(0, 1fr); }
+        .top { grid-area: 1 / 1; position: relative; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); padding: 18px 20px 12px; }
+        .brand { display: flex; align-items: center; gap: 4px; }
+        .brand h1 { flex: 1; font: 500 18px/1.1 var(--body); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+        .brand button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 3px; }
+        .brand button:hover { background: var(--wash); }
+        .cities { display: flex; margin: 10px -6px 0; }
+        .cities button { flex: 1; min-height: 40px; border-radius: 3px; color: var(--muted); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .cities button:hover { color: var(--ink); }
+        .cities button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+        .cities .icon { width: 14px; height: 14px; }
+
+        #map { grid-area: 1 / 2 / 3 / 3; background: var(--wash); z-index: 0; }
+        .sheet { grid-area: 2 / 1; min-height: 0; background: var(--paper); display: flex; flex-direction: column; z-index: 4; }
+        .grip { display: none; }
+        .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+        .finder { padding: 28px 20px 0; }
+        .search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 6px 0 14px; border-radius: 3px; background: var(--wash); color: var(--muted); }
+        .search:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+        .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 18px; color: var(--ink); }
+        .search input::placeholder { color: var(--muted); opacity: 1; }
+        .search input::-webkit-search-cancel-button { display: none; }
+        .search button { width: 36px; height: 36px; display: grid; place-items: center; }
+        .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 12px 20px; touch-action: pan-x; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chips button { flex: none; min-height: 36px; padding: 0 13px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .chips button:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+        .chips button[aria-pressed=true] { background: var(--ink); color: var(--paper); box-shadow: none; }
+        .chips .icon { width: 16px; height: 16px; }
+
+        /* ---------- List ---------- */
+        .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+        .row { position: relative; display: flex; align-items: center; border-top: 1px solid var(--line); padding-right: 8px; }
+        .row:hover { background: var(--wash); }
+        .row-main { flex: 1; min-width: 0; display: flex; gap: 14px; align-items: center; text-align: left; padding: 13px 4px 13px 20px; }
+        .row-main:focus-visible { outline-offset: -3px; }
+        .badge { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); flex: none; }
+        .badge.been { background: var(--green); }
+        .badge .icon { width: 23px; height: 23px; }
+        .row b { display: block; font-weight: 600; font-size: 18px; line-height: 1.25; }
+        .meta { color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; }
+        .meta span { min-width: 0; }
+        .is-open { color: var(--green); font-weight: 600; }
+        .is-shut { color: var(--red); font-weight: 600; }
+        .heart { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); border-radius: 3px; flex: none; }
+        .heart:hover { color: var(--red); }
+        .heart[aria-pressed=true] { color: var(--red); }
+        .heart[aria-pressed=true] .icon { fill: currentColor; animation: pop .3s; }
+        @keyframes pop { 40% { transform: scale(1.4); } }
+        .empty { padding: 36px 28px; text-align: center; color: var(--muted); }
+        .empty strong { display: block; font: 500 20px/1.2 var(--body); color: var(--ink); margin-bottom: 8px; }
+        .empty .btn { margin-top: 16px; }
+
+        /* ---------- Detail ---------- */
+        .d-bar { display: flex; justify-content: space-between; padding: 22px 12px 0; }
+        .back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 8px; font-weight: 600; border-radius: 3px; }
+        .back:hover { background: var(--wash); }
+        .d-body { padding: 4px 20px 32px; }
+        .d-head { position: relative; }
+        .d-head h2 { font: 500 27px/1.12 var(--body); text-wrap: balance; overflow-wrap: anywhere; outline: none; }
+        .d-head .meta { font-size: 17px; margin-top: 8px; }
+        .d-head address { font-style: normal; margin-top: 4px; }
+        .stamp { display: inline-block; margin-top: 12px; padding: 5px 12px 6px; border: 3px solid var(--green); border-radius: 3px; color: var(--green); font: 500 15px/1.2 var(--body); transform: rotate(-4deg); }
+        .stamp.fresh { animation: thunk .35s cubic-bezier(.3, 1.6, .5, 1); }
+        @keyframes thunk { from { transform: rotate(-18deg) scale(2.4); opacity: 0; } }
+        .go { margin-top: 20px; }
+        .go h3, .d-sec h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .modes { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 3px; overflow: hidden; background: var(--ink); color: var(--paper); }
+        .modes a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 9px; text-decoration: none; font-weight: 600; font-size: 16px; }
+        .modes a:hover { background: var(--ink-2); }
+        .modes a:focus-visible { outline-color: var(--paper); outline-offset: -4px; }
+        .modes a + a { box-shadow: -1px 0 rgb(255 255 255 / .28); }
+        .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        .acts .btn { padding: 0 8px; font-size: 16px; }
+        .d-sec { margin-top: 26px; }
+        .gmap { width: 100%; height: 260px; border: 0; border-radius: 3px; background: var(--wash); display: block; }
+        .photos { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+        .photos figure { flex: none; scroll-snap-align: center; }
+        .photos img { height: 190px; width: auto; max-width: 300px; object-fit: cover; border-radius: 3px; display: block; background: var(--wash); }
+        .photos figcaption, .fine { font-size: 14px; color: var(--muted); margin-top: 4px; }
+        .rating { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .rating b { font: 500 24px/1 var(--body); }
+        .stars { --r: 0; font-size: 20px; letter-spacing: 1px; background: linear-gradient(90deg, var(--ink) calc(var(--r) * 20%), var(--line) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+        .links a { font-weight: 600; text-underline-offset: 3px; padding: 6px 0; }
+        .links a:hover { color: var(--red); }
+        .said { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+        .said p { white-space: pre-line; }
+        .said footer { color: var(--muted); font-size: 15px; margin-top: 4px; }
+        .said.clip p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+        .quiet { color: var(--muted); }
+
+        .field { display: block; margin-top: 14px; }
+        .field > span { display: block; font-weight: 600; margin-bottom: 6px; }
+        .field small { display: block; color: var(--muted); margin-top: 5px; font-size: 15px; }
+        .field input, .field textarea, .field select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 3px; background: var(--card); font-size: 18px; }
+        .field textarea { min-height: 92px; resize: vertical; display: block; }
+        .field :is(input, textarea, select):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+        form .btn[type=submit] { margin-top: 16px; }
+
+        /* ---------- Crawl tray ---------- */
+        .crawl { background: var(--wash); border-top: 1px solid var(--line); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+        .crawl header { display: flex; justify-content: space-between; align-items: center; }
+        .crawl header b { font: 500 16px/1.2 var(--body); }
+        .crawl header button { min-height: 36px; padding: 0 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .crawl ol { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 10px; list-style: none; scrollbar-width: none; }
+        .crawl li { flex: none; display: flex; align-items: center; background: var(--card); border-radius: 3px; padding-left: 12px; font-size: 16px; font-weight: 600; max-width: 210px; }
+        .crawl li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .crawl li button { width: 34px; height: 36px; display: grid; place-items: center; flex: none; }
+        .crawl li .icon { width: 14px; height: 14px; }
+        .crawl .btn { width: 100%; background: var(--ink); color: var(--paper); }
+
+        /* ---------- Map furniture ---------- */
+        .fabs { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: end; z-index: 3; display: flex; align-items: center; gap: 10px; margin: 0 18px 34px; }
+        .fab { height: 52px; min-width: 52px; padding: 0 15px; border-radius: 3px; background: var(--card); display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 600; box-shadow: 0 6px 18px rgb(42 37 32 / .22); transition: transform .1s; }
+        .fab.ladle { background: var(--ink); color: var(--paper); }
+        .fab.ladle:hover .icon { animation: pour .6s; }
+        @keyframes pour { 50% { transform: rotate(-40deg); } }
+        .fab.busy .icon { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .pin { width: 34px; height: 42px; position: relative; display: block; color: #fff; padding: 0; transform-origin: 50% 100%; transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); cursor: pointer; }
+        .pin .drop { position: absolute; inset: 0; fill: var(--ink); stroke: var(--paper); stroke-width: 2; filter: drop-shadow(0 2px 3px rgb(42 37 32 / .35)); }
+        .pin .icon { position: absolute; left: 8px; top: 7px; width: 18px; height: 18px; stroke-width: 2.4; }
+        .pin.been .drop { fill: var(--green); }
+        .pin:hover, .pin.near { transform: scale(1.18); }
+        .pin.sel { transform: scale(1.45); color: var(--ink); }
+        .pin.sel .drop { fill: var(--paper); stroke: var(--ink); }
+        .cluster { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); font: 600 18px/1 var(--body); box-shadow: 0 2px 6px rgb(42 37 32 / .35); cursor: pointer; }
+        .cluster:hover { background: var(--line); }
+        .me { width: 22px; height: 22px; border-radius: 50%; background: #1769e0; border: 4px solid #fff; box-shadow: 0 0 0 1px rgb(23 105 224 / .3), 0 2px 6px rgb(0 0 0 / .3); }
+        .pin-box { padding: 0; border-radius: 3px; }
+        .maplibregl-map { font-family: var(--body); }
+
+        .steam { position: fixed; z-index: 40; width: 130px; height: 130px; margin: -65px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #fff, rgb(255 255 255 / .5) 55%, transparent); }
+        .toast { position: fixed; z-index: 60; left: 50%; top: max(20px, env(safe-area-inset-top)); transform: translate(-50%, -160%); width: max-content; max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 3px; background: var(--ink); color: #fff; font-weight: 600; transition: transform .3s; visibility: hidden; }
+        .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+        /* ---------- Dialogs ---------- */
+        dialog { background: var(--paper); margin: auto; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; border: 0; border-radius: 3px; padding: 24px; color: var(--ink); }
+        dialog::backdrop { background: rgb(42 37 32 / .6); }
+        dialog h2 { font: 500 24px/1.15 var(--body); padding-right: 48px; text-wrap: balance; }
+        dialog > p, dialog form > p { margin-top: 12px; }
+        .x { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 3px; }
+        .x:hover { background: var(--wash); }
+        .seg { display: flex; margin-top: 18px; padding: 4px; border-radius: 3px; background: var(--wash); border: 0; }
+        .seg label { flex: 1; position: relative; text-align: center; font-weight: 600; }
+        .seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+        .seg span { display: block; padding: 9px 4px; border-radius: 3px; }
+        .seg input:checked + span { background: var(--ink); color: var(--paper); }
+        .seg input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+        .dlg-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+        /* ---------- Phone: the panel becomes a bottom sheet ---------- */
+        @media (max-width: 760px) {
+            .door-art img { object-position: 22% 100%; }
+            .pool .btn { width: 100%; }
+            #app { display: block; position: relative; }
+            .top { padding: max(6px, env(safe-area-inset-top)) 12px 4px; }
+            .brand h1 { font-size: 20px; padding-left: 4px; }
+            .cities { margin: 0; }
+            #map { position: absolute; inset: 90px 0 120px; }
+            .sheet { position: absolute; inset: auto 0 0; height: var(--sheet-h); border-radius: 10px 10px 0 0; box-shadow: 0 -6px 24px rgb(42 37 32 / .18); overflow: hidden; transition: height .32s cubic-bezier(.2, .9, .3, 1); }
+            .sheet.dragging { transition: none; }
+            .grip { display: block; width: 100%; height: 24px; flex: none; touch-action: none; cursor: grab; }
+            .grip::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: auto; }
+            .finder { padding: 2px 16px 0; touch-action: none; }
+            .chips { margin: 0 -16px; padding: 10px 16px; }
+            .row-main { padding-left: 16px; }
+            .d-bar { padding: 0 8px; touch-action: none; }
+            .d-body { padding: 0 16px 32px; }
+            .photos { margin: 0 -16px; padding: 0 16px 6px; }
+            .fabs { position: absolute; right: 0; bottom: var(--sheet-h); margin: 0 12px 14px; transition: bottom .32s cubic-bezier(.2, .9, .3, 1), opacity .2s; }
+            .sheet.dragging ~ .fabs { transition: opacity .2s; }
+            .sheet[data-snap=full] ~ .fabs { opacity: 0; pointer-events: none; visibility: hidden; }
+            .fab { height: 48px; min-width: 48px; border-radius: 3px; }
+            /* Half open there's only room for one line of crawl; the stops show at full height */
+            .sheet[data-snap=half] .crawl { display: flex; align-items: center; justify-content: space-between; }
+            .sheet[data-snap=half] :is(.crawl ol, .crawl header button), .sheet[data-snap=peek] .crawl { display: none; }
+            .sheet[data-snap=half] .crawl .btn { width: auto; padding: 0 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+            .puff { display: none; }
         }
     </style>
 </head>
 <body>
-    <!-- Password Screen -->
-    <div id="password-screen">
-        <div id="password-form">
-            <img src="https://i.pinimg.com/originals/8d/54/d2/8d54d2e33b1a851745c6db25d360a05e.jpg" alt="Shvitz" class="landing-image" />
-            <h2>Codex Shvitzorum</h2>
-            <input type="password" id="password-input" placeholder="Enter password" autocomplete="off" />
-            <button onclick="checkPassword()">Enter</button>
-            <div class="error" id="error-message">Incorrect password</div>
+    <div id="door">
+        <div class="door-art">
+            <img src="bath.jpg" alt="A hand-coloured engraving of bathers splashing, drinking and gossiping in the baths at Aachen">
+            <i class="puff"></i><i class="puff"></i><i class="puff"></i>
         </div>
-    </div>
-
-    <!-- Map Screen -->
-    <div id="map-screen">
-        <div id="map-header">
-            <div class="header-left">
+        <div class="pool">
+            <div>
                 <h1>Codex Shvitzorum</h1>
-                <p><span id="bathhouse-count">40 bathhouses</span><span class="maintained-by"> · maintained by <a href="https://x.com/synchroaphasia" target="_blank">(PT)</a> · <a href="#about" id="about-link">About</a></span></p>
+                <p>A curated guide to the world's finest bathhouses, saunas, hammams and onsens.</p>
             </div>
-            <div class="header-controls">
-                <div class="city-selector">
-                    <button class="city-btn active" data-city="london">London</button>
-                    <button class="city-btn" data-city="ny">NY</button>
-                    <button class="city-btn" data-city="sf">SF</button>
-                    <button class="city-btn" data-city="japan">Japan</button>
-                    <button class="city-btn" data-city="world">World</button>
-                </div>
-                <select id="city-dropdown" class="city-dropdown">
-                    <option value="london" selected>London</option>
-                    <option value="ny">NY</option>
-                    <option value="sf">SF</option>
-                    <option value="japan">Japan</option>
-                    <option value="world">World</option>
-                </select>
-                <button id="locate-btn" class="header-btn" title="Find my location">Locate Me</button>
-                <button id="map-view-btn" class="header-btn active">Map</button>
-                <button id="list-view-btn" class="header-btn">List</button>
-            </div>
-        </div>
-        <div id="map"></div>
-        <button id="mobile-locate-btn">Locate</button>
-        <div id="list-container" style="display: none;">
-            <div class="sort-controls">
-                <button class="sort-btn active" id="sort-alpha">A–Z</button>
-                <button class="sort-btn" id="sort-distance">Nearest</button>
-                <button class="sort-btn" id="sort-open">Open Now</button>
-                <button class="sort-btn" id="sort-favorites">♥ Favorites</button>
-            </div>
-            <div id="list-view"></div>
-        </div>
-        <button id="add-sauna-btn">+ Add Bathhouse</button>
-    </div>
-
-    <!-- Add/Review Bathhouse Modal -->
-    <div id="sauna-modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>Contribute to the Codex</h2>
-            <p style="font-size: 15px; color: #6b6156; font-style: italic; margin-top: 12px;">Only add bath houses your community deserves to bathe in.</p>
-
-            <div id="success-msg" class="success-message">
-                Thank you. Your submission has been received.
-            </div>
-
-            <form id="sauna-form">
-                <div class="form-group">
-                    <label for="submission-type">What would you like to do?</label>
-                    <select id="submission-type" required>
-                        <option value="">Select an option</option>
-                        <option value="new">Add a new bathhouse</option>
-                        <option value="review">Review an existing bathhouse</option>
-                        <option value="delist">Suggest a bathhouse for de-listing</option>
-                    </select>
-                </div>
-
-                <div class="form-group" id="google-maps-group" style="display: none;">
-                    <label for="google-maps-link">Google Maps Link (optional)</label>
-                    <input type="url" id="google-maps-link" placeholder="Paste Google Maps link to auto-fill details">
-                    <small>Paste a Google Maps link and we'll try to extract the details</small>
-                </div>
-
-                <div class="form-group" id="sauna-select-group" style="display: none;">
-                    <label for="existing-sauna">Select Bathhouse</label>
-                    <select id="existing-sauna">
-                        <option value="">Choose a bathhouse to review</option>
-                    </select>
-                </div>
-
-                <div class="form-group" id="sauna-name-group">
-                    <label for="sauna-name">Bathhouse Name</label>
-                    <input type="text" id="sauna-name" required>
-                </div>
-
-                <div class="form-group" id="sauna-address-group">
-                    <label for="sauna-address">Address</label>
-                    <input type="text" id="sauna-address" placeholder="Full street address with postcode" required>
-                </div>
-
-                <div class="form-group" id="sauna-website-group">
-                    <label for="sauna-website">Website</label>
-                    <input type="url" id="sauna-website" placeholder="https://">
-                </div>
-
-                <div class="form-group" id="why-add-group" style="display: none;">
-                    <label for="why-add">Why should this bathhouse be added?</label>
-                    <textarea id="why-add" placeholder="What makes this place special? Why is it worth visiting?"></textarea>
-                </div>
-
-                <div class="form-group" id="why-delist-group" style="display: none;">
-                    <label for="why-delist">Why should this bathhouse be de-listed?</label>
-                    <textarea id="why-delist" placeholder="Why is this bath house bad?"></textarea>
-                </div>
-
-                <div class="form-group" id="review-group">
-                    <label for="review-text">Your Review</label>
-                    <textarea id="review-text" placeholder="Tell us about your experience..." required></textarea>
-                </div>
-
-                <div class="form-group" id="reviewer-name-group">
-                    <label for="reviewer-name">Your Name</label>
-                    <input type="text" id="reviewer-name" placeholder="Anonymous">
-                </div>
-
-                <div class="form-group" id="reviewer-email-group">
-                    <label for="reviewer-email">Your Email</label>
-                    <input type="email" id="reviewer-email" placeholder="For follow-up only">
-                    <small>We'll only use this to contact you about your submission</small>
-                </div>
-
-                <button type="submit" class="submit-btn">Submit</button>
-            </form>
+            <button class="btn hot" id="enter-btn">Come on in</button>
         </div>
     </div>
 
-    <!-- About Modal -->
-    <div id="about-modal" class="modal">
-        <div class="modal-content" style="max-width: 500px;">
-            <span class="close" id="about-close">&times;</span>
-            <h2>About Codex Shvitzorum</h2>
-            <p style="margin: 16px 0; line-height: 1.6;">A curated guide to the world's finest bathhouses, saunas, hammams, and onsens.</p>
-            <p style="margin: 16px 0; line-height: 1.6;">This project maps the places worth visiting for those who appreciate the ritual of bathing.</p>
-            <p style="margin: 16px 0; line-height: 1.6; font-style: italic;">Only bath houses your community deserves to bathe in.</p>
-            <hr style="border: none; border-top: 1px solid #d9d0c3; margin: 24px 0;">
-            <p style="font-size: 13px; color: #6b6156;">
-                Maintained by <a href="https://x.com/synchroaphasia" target="_blank" style="color: #2a2520;">(PT)</a><br>
-                <a href="mailto:hello@codexshvitzorum.com" style="color: #2a2520;">Contact</a>
-            </p>
+    <div id="app" inert>
+        <header class="top">
+            <div class="brand">
+                <h1>Codex Shvitzorum</h1>
+                <button id="add-btn" aria-label="Suggest a change to the Codex" title="Suggest a change"><svg class="icon"><use href="#i-plus"/></svg></button>
+                <button id="about-btn" aria-label="About" title="About"><svg class="icon"><use href="#i-info"/></svg></button>
+            </div>
+            <nav class="cities" aria-label="City">
+                <button data-city="london">London</button>
+                <button data-city="ny">NY</button>
+                <button data-city="sf">SF</button>
+                <button data-city="japan">Japan</button>
+                <button data-city="world">World</button>
+            </nav>
+        </header>
+
+        <div id="map" role="region" aria-label="Map"></div>
+
+        <main class="sheet" data-snap="half">
+            <button class="grip" aria-label="Resize panel"></button>
+            <section class="view" id="list-view">
+                <div class="finder" data-drag>
+                    <label class="search">
+                        <svg class="icon"><use href="#i-search"/></svg>
+                        <input type="search" id="q" aria-label="Search bathhouses" autocomplete="off">
+                        <button type="button" id="q-clear" aria-label="Clear search" hidden><svg class="icon"><use href="#i-x"/></svg></button>
+                    </label>
+                    <div class="chips" id="chips" role="group" aria-label="Filters"></div>
+                </div>
+                <ul class="scroll" id="list"></ul>
+            </section>
+            <section class="view" id="detail-view" aria-label="Bathhouse details" hidden></section>
+            <aside class="crawl" id="crawl" aria-label="Your crawl" hidden></aside>
+        </main>
+
+        <div class="fabs">
+            <button class="fab ladle" id="surprise-btn"><svg class="icon"><use href="#i-ladle"/></svg>Surprise me</button>
+            <button class="fab" id="locate-btn" aria-label="Find my location" title="Find my location"><svg class="icon"><use href="#i-locate"/></svg></button>
         </div>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-            crossorigin=""></script>
+    <dialog id="about-dlg" aria-labelledby="about-h">
+        <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <h2 id="about-h">About the Codex</h2>
+        <p>A curated guide to the world's finest bathhouses, saunas, hammams and onsens, for those who appreciate the ritual of bathing.</p>
+        <p>Only bath houses your community deserves to bathe in.</p>
+        <p>Your saved places, stamps and crawl stay in this browser.</p>
+        <p class="links"><a href="https://x.com/synchroaphasia" target="_blank" rel="noopener">Maintained by (PT)</a><a href="mailto:hello@codexshvitzorum.com">Contact</a></p>
+    </dialog>
+
+    <dialog id="world-dlg" aria-labelledby="world-h">
+        <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <h2 id="world-h">The world is restricted</h2>
+        <form id="world-form">
+            <p>Ask your loyal banchik for access.</p>
+            <label class="field"><span>Password</span><input type="password" id="world-pw" autocomplete="off" required></label>
+            <p class="is-shut" id="world-err" role="alert"></p>
+            <button type="submit" class="btn hot">Unlock the world</button>
+        </form>
+    </dialog>
+
+    <dialog id="add-dlg" aria-labelledby="add-h">
+        <button class="x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <h2 id="add-h">Contribute to the Codex</h2>
+        <form id="add-form">
+            <fieldset class="seg" aria-label="What would you like to do?">
+                <label><input type="radio" name="type" value="add" checked><span>Add</span></label>
+                <label><input type="radio" name="type" value="review"><span>Review</span></label>
+                <label><input type="radio" name="type" value="delist"><span>De-list</span></label>
+            </fieldset>
+            <div data-for="add">
+                <label class="field"><span>Google Maps link</span><input type="url" name="maps" placeholder="https://www.google.com/maps/place/…"><small id="maps-hint">Paste one and the name fills itself in.</small></label>
+                <label class="field"><span>Name</span><input name="name" required></label>
+                <button type="button" class="btn soft" id="g-find" style="margin-top:8px" hidden>Look it up on Google</button>
+                <label class="field"><span>Address</span><input name="address" required></label>
+                <label class="field"><span>Website (optional)</span><input type="url" name="website" placeholder="https://"></label>
+            </div>
+            <div data-for="review delist" hidden>
+                <label class="field"><span>Which bathhouse?</span><select name="existing" required></select></label>
+            </div>
+            <label class="field"><span id="why-label"></span><textarea name="why" required></textarea></label>
+            <label class="field"><span>Your name (optional)</span><input name="who" autocomplete="name"></label>
+            <button type="submit" class="btn hot">Write the email</button>
+        </form>
+        <div id="add-done" hidden>
+            <p>Your email app should have opened with everything filled in. Hit send there and it's on its way.</p>
+            <p>Nothing opened? Copy the text and send it to hello@codexshvitzorum.com.</p>
+            <div class="dlg-acts"><button class="btn hot" id="add-copy">Copy the text</button><button class="btn soft" id="add-again">Back to the form</button></div>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0112 6.6 4.6 4.6 0 0120.500 9c0 6-8.500 11-8.500 11z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+        <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+        <symbol id="i-ladle" viewBox="0 0 24 24"><path d="M3 12h11a5.500 5.500 0 01-11 0zM14 12l7-8"/></symbol>
+        <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H16a3.300 3.300 0 000-6.500H8a3.300 3.300 0 010-6.500h7.500"/></symbol>
+        <symbol id="i-transit" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.500 17L6 21M15.500 17l2.500 4M9 14v.1M15 14v.1"/></symbol>
+        <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.500"/><path d="M12.500 8.500L11 14l3.500 3 1 4.500M11 14l-1.500 4L7 21.500M12.500 8.500L9 10l-1 3.500M12.500 8.500l2 2.500 3 1"/></symbol>
+        <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.500" cy="16.500" r="3.500"/><circle cx="18.500" cy="16.500" r="3.500"/><path d="M5.500 16.500L9 9h6.500l3 7.500M9 9l3.500 7.500L15.500 9 14.500 6H17M7.500 6.500h3"/></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 17v-4.500l2-6A2 2 0 018 5h8a2 2 0 012 1.500l2 6V17zM4 12.500h16M6 17v2.500M18 17v2.500M7.500 15v.1M16.500 15v.1"/></symbol>
+        <!-- Kinds of bath -->
+        <symbol id="k-sauna" viewBox="0 0 24 24"><path d="M6 20c-3-4 3-6 0-10 0-2 1-4 2-5M12 20c-3-4 3-6 0-10 0-2 1-4 2-5M18 20c-3-4 3-6 0-10 0-2 1-4 2-5"/></symbol>
+        <symbol id="k-banya" viewBox="0 0 24 24"><path d="M12 22V9M12 3c5 3 7 7 5 11-1 2-3 3-5 3s-4-1-5-3C5 10 7 6 12 3zM12 13l3-2.500M12 13L9 10.500"/></symbol>
+        <symbol id="k-hammam" viewBox="0 0 24 24"><path d="M4 20v-7a8 8 0 0116 0v7zM12 5V2M9.500 20v-4a2.500 2.500 0 015 0v4"/></symbol>
+        <symbol id="k-onsen" viewBox="0 0 24 24"><path d="M6 11c-3 1.500-4 3-4 4.500C2 18.500 6.500 21 12 21s10-2.500 10-5.500c0-1.500-1-3-4-4.500M8.500 15c-2-3 2-4 0-7M12 15c-2-4 2-6 0-11M15.500 15c-2-3 2-4 0-7"/></symbol>
+        <symbol id="k-spa" viewBox="0 0 24 24"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 01-13 0C5.500 11 8 8 12 3zM9 15a3 3 0 003 3"/></symbol>
+    </svg>
+
     <script>
-        // Password hash (SHA-256 of 'shvitz')
-        const PASSWORD_HASH = 'ebbfe519cebbbb572da632ae0263eeac94b828b4e27a3e55f271242060580df6';
+        // ---------------------------------------------------------------
+        // GOOGLE MAPS KEY
+        // Paste a key here to turn on the full Google experience: a real
+        // Google base map with Street View, plus live photos, ratings,
+        // opening hours and reviews on every bathhouse.
+        //
+        // Get one at https://console.cloud.google.com/google/maps-apis
+        //   1. enable "Maps JavaScript API" and "Places API (New)"
+        //   2. restrict the key to this site's domain (it is visible to visitors)
+        //
+        // Left empty, the app runs on OpenFreeMap (OpenStreetMap data) with Google Maps
+        // embeds, search and directions, none of which need a key.
+        // ---------------------------------------------------------------
+        const GOOGLE_MAPS_API_KEY = '';
+
+        // Unlocks the World tab
+        const WORLD_PASSWORD = 'moist';
+        const CONTACT_EMAIL = 'hello@codexshvitzorum.com';
+
+        // Supabase REST API (community notes)
+        const SUPABASE_URL = 'https://bamntpbsixmshkhqpaov.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhbW50cGJzaXhtc2hraHFwYW92Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzMjYyMTgsImV4cCI6MjA4NjkwMjIxOH0.dx02LhgYgOXwrSD7_IKtqXXYwL6DEUHa38ezX1uqRSs';
 
         // Sauna data
         const saunaData = [
@@ -1291,892 +627,900 @@
             {"name": "Saunos", "address": "Eagle Wharf Road, London", "lat": 51.5324, "lon": -0.0861, "website": "", "country": "UK", "type": "Sauna", "price": "££"}
         ];
 
-        // Current city mode: 'london', 'ny', 'sf', 'world'
-        let currentCity = 'london';
+        // ---------- Helpers ----------
+        const $ = (sel, root = document) => root.querySelector(sel);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+        const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+        const store = {
+            get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+            set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } }
+        };
+        const isPhone = () => matchMedia('(max-width: 760px)').matches;
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Supabase REST API
-        const SUPABASE_URL = 'https://bamntpbsixmshkhqpaov.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhbW50cGJzaXhtc2hraHFwYW92Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzMjYyMTgsImV4cCI6MjA4NjkwMjIxOH0.dx02LhgYgOXwrSD7_IKtqXXYwL6DEUHa38ezX1uqRSs';
+        let toastTimer;
+        function toast(msg) {
+            const el = $('#toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+        }
 
-        // Fetch notes from Supabase
-        async function fetchNotes(bathhouseName) {
-            try {
-                const url = SUPABASE_URL + '/rest/v1/notes?bathhouse_name=eq.' + encodeURIComponent(bathhouseName) + '&order=created_at.desc';
-                const response = await fetch(url, {
-                    headers: {
-                        'apikey': SUPABASE_KEY,
-                        'Authorization': 'Bearer ' + SUPABASE_KEY
-                    }
-                });
-
-                if (!response.ok) {
-                    console.error('Error fetching notes:', response.status);
-                    return [];
-                }
-                return await response.json();
-            } catch (e) {
-                console.error('Error fetching notes:', e);
-                return [];
+        function steam(x, y, n = 14) {
+            if (calm()) return;
+            for (let i = 0; i < n; i++) {
+                const el = document.createElement('i');
+                el.className = 'steam';
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                document.body.append(el);
+                const dx = (Math.random() - .5) * 340, dy = -60 - Math.random() * 280, size = 1 + Math.random() * 1.6;
+                el.animate([
+                    { transform: 'scale(.2)', opacity: 0 },
+                    { transform: `translate(${dx * .5}px, ${dy * .4}px) scale(${size})`, opacity: .9, offset: .3 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(${size * 1.4})`, opacity: 0 }
+                ], { duration: 1100 + Math.random() * 800, delay: i * 25, easing: 'ease-out', fill: 'backwards' }).onfinish = () => el.remove();
             }
         }
 
-        // Save note to Supabase
-        async function saveNoteToSupabase(bathhouseName, noteText, authorName = 'Anonymous') {
-            try {
-                const response = await fetch(SUPABASE_URL + '/rest/v1/notes', {
-                    method: 'POST',
-                    headers: {
-                        'apikey': SUPABASE_KEY,
-                        'Authorization': 'Bearer ' + SUPABASE_KEY,
-                        'Content-Type': 'application/json',
-                        'Prefer': 'return=representation'
-                    },
-                    body: JSON.stringify({
-                        bathhouse_name: bathhouseName,
-                        note_text: noteText,
-                        author_name: authorName || 'Anonymous'
-                    })
-                });
+        // ---------- Bathhouse data ----------
+        const KINDS = {
+            sauna: { label: 'Saunas', types: ['Sauna', 'SmokeSauna'] },
+            banya: { label: 'Banyas', types: ['Banya'] },
+            hammam: { label: 'Hammams', types: ['Hammam'] },
+            onsen: { label: 'Onsens & springs', types: ['Onsen', 'Sento', 'HotSpring'] },
+            spa: { label: 'Spas & others', types: [] }
+        };
+        const TYPE_NAMES = { SmokeSauna: 'Smoke sauna', HotSpring: 'Hot spring' };
 
-                if (!response.ok) {
-                    const errorData = await response.text();
-                    console.error('Failed to save note:', response.status, errorData);
-                    return false;
-                }
-                return true;
-            } catch (e) {
-                console.error('Error saving note:', e);
-                return false;
-            }
-        }
-
-        // Format date for display
-        function formatDate(dateStr) {
-            const date = new Date(dateStr);
-            return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-        }
-
-        // Legacy local storage (for backwards compatibility)
-        function getNotes() {
-            return JSON.parse(localStorage.getItem('saunaNotes') || '{}');
-        }
-
-        function getNote(saunaName) {
-            return getNotes()[saunaName] || '';
-        }
-
-        // Favorites management
-        function getFavorites() {
-            return JSON.parse(localStorage.getItem('shvitzFavorites') || '[]');
-        }
-
-        function isFavorite(saunaName) {
-            return getFavorites().includes(saunaName);
-        }
-
-        function toggleFavorite(saunaName) {
-            const favorites = getFavorites();
-            const index = favorites.indexOf(saunaName);
-            if (index === -1) {
-                favorites.push(saunaName);
-            } else {
-                favorites.splice(index, 1);
-            }
-            localStorage.setItem('shvitzFavorites', JSON.stringify(favorites));
-            return index === -1; // returns true if now favorited
-        }
-
-        // Hash password using SHA-256
-        async function hashPassword(password) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(password);
-            const hash = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hash))
-                .map(b => b.toString(16).padStart(2, '0'))
-                .join('');
-        }
-
-        // Check password
-        async function checkPassword() {
-            const input = document.getElementById('password-input');
-            const errorMsg = document.getElementById('error-message');
-            const hash = await hashPassword(input.value);
-
-            if (hash === PASSWORD_HASH) {
-                document.getElementById('password-screen').style.display = 'none';
-                document.getElementById('map-screen').style.display = 'flex';
-                initializeMap();
-            } else {
-                errorMsg.style.display = 'block';
-                input.value = '';
-                input.focus();
-            }
-        }
-
-        // Enter key to submit
-        document.addEventListener('DOMContentLoaded', () => {
-            const input = document.getElementById('password-input');
-            input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') checkPassword();
-            });
-            input.focus();
-        });
-
-        // Custom marker icons
-        const customIcon = L.divIcon({
-            className: 'custom-marker',
-            iconSize: [12, 12],
-            iconAnchor: [6, 6],
-            popupAnchor: [0, -8]
-        });
-
-        const userIcon = L.divIcon({
-            className: 'user-marker',
-            iconSize: [16, 16],
-            iconAnchor: [8, 8]
-        });
-
-        let map = null;
-        let userMarker = null;
-        let userLat = null;
-        let userLon = null;
-        let currentSort = 'alpha';
-
-        // Calculate distance between two points (Haversine)
-        function getDistance(lat1, lon1, lat2, lon2) {
-            const R = 6371; // km
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                      Math.sin(dLon/2) * Math.sin(dLon/2);
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        }
-
-        // Check if bathhouse is open now
-        function isOpenNow(hours) {
-            if (!hours || hours.includes('Check') || hours.includes('appointment') || hours.includes('session')) {
-                return null; // Unknown
-            }
-
-            const now = new Date();
-            const day = now.getDay(); // 0=Sun, 1=Mon, etc.
-            const currentHour = now.getHours();
-            const currentMin = now.getMinutes();
-            const currentTime = currentHour * 60 + currentMin;
-
-            // Parse common patterns
-            if (hours.includes('Daily')) {
-                const match = hours.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?\s*[–-]\s*(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
-                if (match) {
-                    let openHour = parseInt(match[1]);
-                    let openMin = parseInt(match[2]) || 0;
-                    let closeHour = parseInt(match[4]);
-                    let closeMin = parseInt(match[5]) || 0;
-
-                    if (match[3]?.toLowerCase() === 'pm' && openHour < 12) openHour += 12;
-                    if (match[6]?.toLowerCase() === 'pm' && closeHour < 12) closeHour += 12;
-                    if (match[3]?.toLowerCase() === 'am' && openHour === 12) openHour = 0;
-                    if (match[6]?.toLowerCase() === 'am' && closeHour === 12) closeHour = 0;
-
-                    const openTime = openHour * 60 + openMin;
-                    const closeTime = closeHour * 60 + closeMin;
-
-                    return currentTime >= openTime && currentTime < closeTime;
-                }
-            }
-
-            // Mon-Fri / Sat-Sun patterns
-            const isWeekday = day >= 1 && day <= 5;
-            const isWeekend = day === 0 || day === 6;
-
-            if (hours.includes('Mon') && hours.includes('Sat')) {
-                const parts = hours.split(',');
-                for (const part of parts) {
-                    const weekdayMatch = part.match(/Mon[–-]Fri\s+(\d{1,2}):?(\d{2})?\s*(am|pm)?\s*[–-]\s*(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
-                    const weekendMatch = part.match(/Sat[–-]Sun\s+(\d{1,2}):?(\d{2})?\s*(am|pm)?\s*[–-]\s*(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
-
-                    if (isWeekday && weekdayMatch) {
-                        let openHour = parseInt(weekdayMatch[1]);
-                        let closeHour = parseInt(weekdayMatch[4]);
-                        if (weekdayMatch[3]?.toLowerCase() === 'pm' && openHour < 12) openHour += 12;
-                        if (weekdayMatch[6]?.toLowerCase() === 'pm' && closeHour < 12) closeHour += 12;
-                        const openTime = openHour * 60 + (parseInt(weekdayMatch[2]) || 0);
-                        const closeTime = closeHour * 60 + (parseInt(weekdayMatch[5]) || 0);
-                        return currentTime >= openTime && currentTime < closeTime;
-                    }
-                    if (isWeekend && weekendMatch) {
-                        let openHour = parseInt(weekendMatch[1]);
-                        let closeHour = parseInt(weekendMatch[4]);
-                        if (weekendMatch[3]?.toLowerCase() === 'pm' && openHour < 12) openHour += 12;
-                        if (weekendMatch[6]?.toLowerCase() === 'pm' && closeHour < 12) closeHour += 12;
-                        const openTime = openHour * 60 + (parseInt(weekendMatch[2]) || 0);
-                        const closeTime = closeHour * 60 + (parseInt(weekendMatch[5]) || 0);
-                        return currentTime >= openTime && currentTime < closeTime;
-                    }
-                }
-            }
-
-            return null; // Unable to parse
-        }
-
-        // Get directions URL
-        function getDirectionsUrl(lat, lon, name) {
-            return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&destination_place_id=${encodeURIComponent(name)}`;
-        }
-
-        // Get current data based on mode
-        function getCurrentData() {
-            if (currentCity === 'london') {
-                return saunaData;
-            } else if (currentCity === 'ny') {
-                return worldData.filter(s =>
-                    s.address.includes('New York') ||
-                    s.address.includes('Brooklyn') ||
-                    s.address.includes('Manhattan') ||
-                    s.address.includes('NYC')
-                );
-            } else if (currentCity === 'sf') {
-                return worldData.filter(s =>
-                    s.address.includes('San Francisco') ||
-                    s.address.includes('SF')
-                );
-            } else if (currentCity === 'japan') {
-                return worldData.filter(s => s.country === 'Japan');
-            } else {
-                return worldData;
-            }
-        }
-
-        // Markers layer group
-        let markersLayer = null;
-
-        // Initialize map
-        function initializeMap() {
-            map = L.map('map').setView([51.5074, -0.1278], 11);
-
-            // Greyscale map tiles (CartoDB Positron - clean greyscale, no API key)
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-                maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            }).addTo(map);
-
-            // Create markers layer
-            markersLayer = L.layerGroup().addTo(map);
-
-            // Add markers for current mode
-            addMarkers();
-
-            // Build list view
-            buildListView();
-
-            // Setup view toggle
-            setupViewToggle();
-
-            // Setup locate button
-            setupLocateButton();
-
-            // Setup sort buttons
-            setupSortButtons();
-
-            // Setup city selector
-            setupCitySelector();
-        }
-
-        // Add markers to map
-        function addMarkers() {
-            const data = getCurrentData();
-
-            data.forEach(sauna => {
-                const marker = L.marker([sauna.lat, sauna.lon], { icon: customIcon });
-                const saunaId = sauna.name.replace(/[^a-zA-Z0-9]/g, '_');
-
-                const directionsUrl = getDirectionsUrl(sauna.lat, sauna.lon, sauna.name);
-                const favClass = isFavorite(sauna.name) ? 'favorited' : '';
-                const favHeart = isFavorite(sauna.name) ? '♥' : '♡';
-
-                // Different popup content for London vs other cities
-                let infoSection = '';
-                if (currentCity !== 'london') {
-                    const typeTag = sauna.type ? `<span class="country-tag">${sauna.type}</span>` : '';
-                    const countryTag = sauna.country ? `<span class="country-tag">${sauna.country}</span>` : '';
-                    infoSection = `
-                        ${typeTag}${countryTag}<span class="price-tag">${sauna.price}</span>
-                        <p class="address">${sauna.address}</p>
-                    `;
-                } else {
-                    const openStatus = isOpenNow(sauna.hours);
-                    const openBadge = openStatus === true ? '<span class="open-badge">Open Now</span>' :
-                                      openStatus === false ? '<span class="closed-badge">Closed</span>' : '';
-                    infoSection = `
-                        ${openBadge}<span class="price-tag">${sauna.price}</span>
-                        <p class="address">${sauna.address}</p>
-                        <p class="hours">${sauna.hours}</p>
-                    `;
-                }
-
-                const websiteLink = sauna.website ? `<a href="${sauna.website}" target="_blank" rel="noopener noreferrer" class="website-link">Website</a>` : '';
-
-                const popupContent = `
-                    <div class="popup-inner">
-                        <div class="popup-header">
-                            <h3>${sauna.name}</h3>
-                            <button class="favorite-btn ${favClass}" onclick="handleToggleFavorite('${sauna.name.replace(/'/g, "\\'")}', this)" title="Add to favorites">${favHeart}</button>
-                        </div>
-                        ${infoSection}
-                        ${websiteLink}
-                        <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="directions-link">Directions</a>
-                    </div>
-                    <div class="notes-section">
-                        <label>Community Notes</label>
-                        <div id="notes-list-${saunaId}" class="notes-list">Loading notes...</div>
-                        <div class="add-note-form">
-                            <input type="text" id="author-${saunaId}" placeholder="Your name (optional)" class="author-input" />
-                            <textarea id="note-${saunaId}" placeholder="Share your experience..." class="note-input"></textarea>
-                            <button type="button" class="save-note" onclick="handleSaveNote('${sauna.name.replace(/'/g, "\\'")}')">Add Note</button>
-                            <div class="note-saved" id="saved-${saunaId}">Note added!</div>
-                        </div>
-                    </div>
-                `;
-
-                marker.bindPopup(popupContent, { maxWidth: 340 });
-
-                // Load notes when popup opens
-                marker.on('popupopen', async () => {
-                    const notesContainer = document.getElementById('notes-list-' + saunaId);
-                    if (notesContainer) {
-                        const notes = await fetchNotes(sauna.name);
-                        if (notes.length === 0) {
-                            notesContainer.innerHTML = '<p class="no-notes">No notes yet. Be the first!</p>';
-                        } else {
-                            notesContainer.innerHTML = notes.map(n => `
-                                <div class="shared-note">
-                                    <p class="note-text">${n.note_text}</p>
-                                    <p class="note-meta">— ${n.author_name}, ${formatDate(n.created_at)}</p>
-                                </div>
-                            `).join('');
-                        }
-                    }
-                });
-
-                markersLayer.addLayer(marker);
-            });
-        }
-
-        // Refresh map for mode change
-        function refreshMap() {
-            markersLayer.clearLayers();
-            addMarkers();
-
-            // Update count
-            const data = getCurrentData();
-            document.getElementById('bathhouse-count').textContent = data.length + ' bathhouses';
-
-            // Adjust view based on city
-            const cityViews = {
-                london: { center: [51.5074, -0.1278], zoom: 11 },
-                ny: { center: [40.7128, -74.0060], zoom: 11 },
-                sf: { center: [37.7749, -122.4194], zoom: 12 },
-                japan: { center: [36.5, 138.0], zoom: 5 },
-                world: { center: [30, 0], zoom: 2 }
-            };
-            const view = cityViews[currentCity] || cityViews.london;
-            map.setView(view.center, view.zoom);
-
-            // Rebuild list
-            buildListView(currentSort);
-        }
-
-        // World tab password
-        let worldUnlocked = false;
-        const WORLD_PASSWORD = 'moist';
-
-        // Setup city selector
-        function setupCitySelector() {
-            const buttons = document.querySelectorAll('.city-btn');
-            const dropdown = document.getElementById('city-dropdown');
-
-            // Desktop buttons
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const city = btn.dataset.city;
-
-                    // Check password for world tab
-                    if (city === 'world' && !worldUnlocked) {
-                        const password = prompt('World access is currently restricted, please ask your loyal banchik for access:');
-                        if (password !== WORLD_PASSWORD) {
-                            return;
-                        }
-                        worldUnlocked = true;
-                    }
-
-                    buttons.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    dropdown.value = city;
-                    currentCity = city;
-                    refreshMap();
-                });
-            });
-
-            // Mobile dropdown
-            dropdown.addEventListener('change', (e) => {
-                const city = e.target.value;
-
-                if (city === 'world' && !worldUnlocked) {
-                    const password = prompt('World access is currently restricted, please ask your loyal banchik for access:');
-                    if (password !== WORLD_PASSWORD) {
-                        dropdown.value = currentCity;
-                        return;
-                    }
-                    worldUnlocked = true;
-                }
-
-                buttons.forEach(b => b.classList.remove('active'));
-                const activeBtn = document.querySelector(`.city-btn[data-city="${city}"]`);
-                if (activeBtn) activeBtn.classList.add('active');
-                currentCity = city;
-                refreshMap();
-            });
-
-            // Mobile locate button
-            const mobileLocateBtn = document.getElementById('mobile-locate-btn');
-            if (mobileLocateBtn) {
-                mobileLocateBtn.onclick = () => {
-                    document.getElementById('locate-btn').click();
+        function prepare(list, city) {
+            const seen = {};
+            return list.map(s => {
+                const name = s.name + ' ' + s.website;
+                const type = s.type || (/banya/i.test(name) ? 'Banya' : /\bspa\b|steam/i.test(s.name) ? 'Spa' : 'Sauna');
+                const kind = Object.keys(KINDS).find(k => KINDS[k].types.includes(type)) || 'spa';
+                // Several entries share exact coordinates; fan them out so every pin can be reached
+                const spot = s.lat + ',' + s.lon;
+                const n = seen[spot] = (seen[spot] ?? -1) + 1;
+                const r = n ? 0.0007 : 0;
+                return {
+                    ...s, city, kind,
+                    typeName: TYPE_NAMES[type] || type,
+                    id: s.name + '|' + s.address,
+                    pinLat: s.lat + r * Math.sin(n * 2.4),
+                    pinLon: s.lon + r * 1.6 * Math.cos(n * 2.4)
                 };
-            }
+            });
         }
 
-        // Build list view
-        function buildListView(sortBy = 'alpha') {
-            const listView = document.getElementById('list-view');
-            let sortedData = [...getCurrentData()];
+        const LONDON = prepare(saunaData, 'london');
+        const WORLD = prepare(worldData, 'world');
+        const CITIES = {
+            london: { name: 'London', places: LONDON },
+            ny: { name: 'New York', places: WORLD.filter(s => /New York|Brooklyn/.test(s.address)) },
+            sf: { name: 'San Francisco', places: WORLD.filter(s => /San Francisco/.test(s.address)) },
+            japan: { name: 'Japan', places: WORLD.filter(s => s.country === 'Japan') },
+            world: { name: 'the world', places: WORLD }
+        };
+        const byId = id => LONDON.find(s => s.id === id) || WORLD.find(s => s.id === id);
 
-            if (sortBy === 'alpha') {
-                sortedData.sort((a, b) => a.name.localeCompare(b.name));
-            } else if (sortBy === 'distance' && userLat !== null) {
-                sortedData.forEach(s => {
-                    s._distance = getDistance(userLat, userLon, s.lat, s.lon);
-                });
-                sortedData.sort((a, b) => a._distance - b._distance);
-            } else if (sortBy === 'open' && currentCity === 'london') {
-                sortedData.forEach(s => {
-                    s._isOpen = isOpenNow(s.hours);
-                });
-                sortedData.sort((a, b) => {
-                    if (a._isOpen === true && b._isOpen !== true) return -1;
-                    if (b._isOpen === true && a._isOpen !== true) return 1;
-                    return a.name.localeCompare(b.name);
-                });
-            } else if (sortBy === 'favorites') {
-                const favorites = getFavorites();
-                sortedData = sortedData.filter(s => favorites.includes(s.name));
-                sortedData.sort((a, b) => a.name.localeCompare(b.name));
+        // ---------- State ----------
+        const state = {
+            city: 'london', q: '', near: false, open: false, saved: false, been: false, kind: null,
+            selected: null, me: null,
+            worldOpen: store.get('shvitzWorld', false),
+            favs: new Set(store.get('shvitzFavorites', [])),   // names; same key as the previous version
+            visits: store.get('shvitzVisits', {}),             // name -> ISO date
+            crawl: store.get('shvitzCrawl', []).filter(byId)   // ids
+        };
+        const MAX_STOPS = 4; // Google Maps on phones: three waypoints plus a destination
+
+        function distance(a, s) {
+            const rad = Math.PI / 180, dLat = (s.lat - a.lat) * rad, dLon = (s.lon - a.lon) * rad;
+            const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(s.lat * rad) * Math.sin(dLon / 2) ** 2;
+            return 12742 * Math.asin(Math.sqrt(h));
+        }
+        const km = d => d < 10 ? d.toFixed(1) + ' km' : Math.round(d).toLocaleString() + ' km';
+
+        // ---------- Opening hours (London listings only) ----------
+        const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+        function weekFrom(hours) {
+            const week = Array(7).fill(null);
+            const re = /(Daily|(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:[–-](Mon|Tue|Wed|Thu|Fri|Sat|Sun))?)\s+(\d{1,2})(?::(\d{2}))?(am|pm)[–-](\d{1,2})(?::(\d{2}))?(am|pm)/gi;
+            let found = false;
+            for (const m of (hours || '').matchAll(re)) {
+                const mins = (h, mm, ap) => (h % 12 + (ap.toLowerCase() === 'pm' ? 12 : 0)) * 60 + +(mm || 0);
+                const slot = { from: mins(+m[4], m[5], m[6]), to: mins(+m[7], m[8], m[9]) };
+                const first = m[2] ? DAYS.indexOf(m[2].toLowerCase()) : 0;
+                const last = m[2] ? DAYS.indexOf((m[3] || m[2]).toLowerCase()) : 6;
+                for (let d = first; ; d = (d + 1) % 7) { week[d] = slot; if (d === last) break; }
+                found = true;
             }
+            return found ? week : null;
+        }
 
-            listView.innerHTML = sortedData.map(sauna => {
-                const directionsUrl = getDirectionsUrl(sauna.lat, sauna.lon, sauna.name);
-                const favClass = isFavorite(sauna.name) ? 'favorited' : '';
-                const favHeart = isFavorite(sauna.name) ? '♥' : '♡';
-                const distanceText = sauna._distance !== undefined ?
-                    `<span class="list-distance">${sauna._distance.toFixed(1)} km</span>` : '';
+        // Judged on London's clock, wherever the visitor happens to be
+        function londonNow() {
+            const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+                .formatToParts(new Date()).map(p => [p.type, p.value]));
+            return { day: DAYS.indexOf(parts.weekday.toLowerCase()), mins: +parts.hour * 60 + +parts.minute };
+        }
 
-                // Different display for London vs other cities
-                let infoLine = '';
-                if (currentCity !== 'london') {
-                    const typeTag = sauna.type ? `<span class="country-tag">${sauna.type}</span>` : '';
-                    const countryTag = sauna.country ? `<span class="country-tag">${sauna.country}</span>` : '';
-                    infoLine = `${typeTag}${countryTag}${distanceText}`;
-                } else {
-                    const openStatus = isOpenNow(sauna.hours);
-                    const openBadge = openStatus === true ? '<span class="open-now">Open</span>' :
-                                      openStatus === false ? '<span class="closed-now">Closed</span>' : '';
-                    infoLine = `<span class="list-hours">${sauna.hours}</span>${openBadge}${distanceText}`;
+        const clock = m => (Math.floor(m / 60) % 12 || 12) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '') + (m % 1440 >= 720 ? 'pm' : 'am');
+
+        function openStatus(s) {
+            const week = weekFrom(s.hours);
+            if (!week) return null;
+            const { day, mins } = londonNow();
+            const today = week[day];
+            if (today && mins >= today.from && mins < today.to) return { open: true, text: 'Open till ' + clock(today.to) };
+            if (today && mins < today.from) return { open: false, text: 'Opens ' + clock(today.from) };
+            const next = week[(day + 1) % 7];
+            return { open: false, text: next ? 'Opens ' + clock(next.from) + ' tomorrow' : 'Closed' };
+        }
+
+        // ---------- Google Maps links (no key needed) ----------
+        // Name and address find the actual business; many stored coordinates are only approximate
+        const gQuery = s => encodeURIComponent(s.name + ', ' + s.address);
+        const gSearchUrl = s => 'https://www.google.com/maps/search/?api=1&query=' + gQuery(s);
+        const gEmbedUrl = s => 'https://www.google.com/maps?q=' + gQuery(s) + '&output=embed';
+        const gDirectionsUrl = (s, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + gQuery(s) + '&travelmode=' + mode;
+        function gCrawlUrl(stops) {
+            const last = stops.at(-1), via = stops.slice(0, -1);
+            return 'https://www.google.com/maps/dir/?api=1&destination=' + gQuery(last) + (via.length ? '&waypoints=' + via.map(gQuery).join('%7C') : '');
+        }
+
+        // ---------- Google Places (key needed) ----------
+        let googleLive = false;
+        const placeCache = new Map();
+
+        async function searchGoogle(textQuery, fields, near) {
+            const { Place } = await google.maps.importLibrary('places');
+            const { places } = await Place.searchByText({
+                textQuery, fields, maxResultCount: 1,
+                ...(near && { locationBias: { lat: near.lat, lng: near.lon } })
+            });
+            return places[0] || null;
+        }
+
+        function googlePlace(s) {
+            if (!placeCache.has(s.id)) {
+                const p = searchGoogle(s.name + ', ' + s.address,
+                    ['displayName', 'location', 'photos', 'rating', 'userRatingCount', 'regularOpeningHours', 'reviews', 'googleMapsURI'], s);
+                p.catch(() => placeCache.delete(s.id));
+                placeCache.set(s.id, p);
+            }
+            return placeCache.get(s.id);
+        }
+
+        // ---------- Map ----------
+        // Two engines share one tiny interface: view(lat, lon, zoom), zoom(), pins([...]), me(lat, lon)
+        function addScript(src, attrs = {}) {
+            return new Promise((resolve, reject) => {
+                const el = Object.assign(document.createElement('script'), { src, async: true, onload: resolve, onerror: () => reject(new Error('Could not load ' + src)) }, attrs);
+                document.head.append(el);
+            });
+        }
+
+        // Buttons that sit on the map, used by both engines
+        function pinBox(p) {
+            const box = document.createElement(p.click ? 'button' : 'div');
+            box.className = 'pin-box';
+            box.title = p.title;
+            box.style.zIndex = p.top ? 1000 : 1;
+            box.append(p.el);
+            if (p.click) box.addEventListener('click', e => { e.stopPropagation(); p.click(); });
+            return box;
+        }
+
+        async function openEngine(el) {
+            const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', integrity: 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V', crossOrigin: '' });
+            document.head.append(css);
+            await addScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js', { integrity: 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj', crossOrigin: '' });
+            const map = new maplibregl.Map({
+                container: el, style: 'https://tiles.openfreemap.org/styles/positron',
+                center: [-0.12, 51.51], zoom: 10, minZoom: 1, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+                attributionControl: { compact: false }
+            });
+            map.touchZoomRotate.disableRotation();
+            if (!isPhone()) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+            map.on('style.load', () => {
+                const tint = { background: '#f7f3ed', park: '#dde2d0', landcover_wood: '#e2e5d6', water: '#cdd5d3', waterway: '#cdd5d3', landuse_residential: '#f1ebe2', building: '#e6ded2' };
+                for (const [id, color] of Object.entries(tint)) {
+                    const type = map.getLayer(id)?.type;
+                    if (type) map.setPaintProperty(id, type + '-color', color);
                 }
+            });
+            let shown = [], meMarker;
+            const marker = p => new maplibregl.Marker({ element: pinBox(p), anchor: p.tip ? 'bottom' : 'center' }).setLngLat([p.lon, p.lat]).addTo(map);
+            // MapLibre counts zoom from 512px tiles, one step behind everyone else
+            return {
+                zoom: () => map.getZoom() + 1,
+                view(lat, lon, z, jump) {
+                    const to = { center: [lon, lat], zoom: z - 1 };
+                    jump || calm() ? map.jumpTo(to) : map.flyTo({ ...to, duration: 900 });
+                },
+                onZoom: fn => map.on('zoomend', fn),
+                pins(list) { shown.forEach(m => m.remove()); shown = list.map(marker); },
+                me(p) { meMarker?.remove(); meMarker = marker(p); },
+                destroy() { map.remove(); }
+            };
+        }
 
-                const websiteLink = sauna.website ? `<a href="${sauna.website}" target="_blank" rel="noopener noreferrer" class="list-link" onclick="event.stopPropagation()">Website</a>` : '';
+        async function googleEngine(el) {
+            await new Promise((resolve, reject) => {
+                window.__gmapsReady = resolve;
+                addScript('https://maps.googleapis.com/maps/api/js?v=weekly&loading=async&callback=__gmapsReady&key=' + encodeURIComponent(GOOGLE_MAPS_API_KEY)).catch(reject);
+                setTimeout(() => reject(new Error('Google Maps timed out')), 12000);
+            });
+            const { Map: GMap, OverlayView } = await google.maps.importLibrary('maps');
+            const map = new GMap(el, {
+                center: { lat: 51.51, lng: -0.12 }, zoom: 11, minZoom: 2,
+                disableDefaultUI: true, zoomControl: !isPhone(), streetViewControl: true,
+                zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },
+                streetViewControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },
+                gestureHandling: 'greedy', clickableIcons: false,
+                styles: [
+                    { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+                    { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#f7f3ed' }] },
+                    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cdd5d3' }] },
+                    { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#dde2d0' }] },
+                    { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
+                    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#e6dccb' }] }
+                ]
+            });
+            class Pin extends OverlayView {
+                constructor(p) { super(); this.p = p; this.setMap(map); }
+                onAdd() {
+                    const box = this.box = pinBox(this.p);
+                    box.style.position = 'absolute';
+                    if (this.p.click) OverlayView.preventMapHitsAndGesturesFrom(box);
+                    this.getPanes().overlayMouseTarget.append(box);
+                }
+                draw() {
+                    const { p } = this, at = this.getProjection().fromLatLngToDivPixel(new google.maps.LatLng(p.lat, p.lon));
+                    this.box.style.left = at.x - p.w / 2 + 'px';
+                    this.box.style.top = at.y - (p.tip ? p.h : p.h / 2) + 'px';
+                }
+                onRemove() { this.box.remove(); }
+            }
+            let shown = [], meMarker;
+            return {
+                zoom: () => map.getZoom(),
+                view(lat, lon, z, jump) {
+                    if (!jump && z === map.getZoom()) map.panTo({ lat, lng: lon });
+                    else map.moveCamera({ center: { lat, lng: lon }, zoom: z });
+                },
+                onZoom: fn => map.addListener('zoom_changed', fn),
+                pins(list) { shown.forEach(o => o.setMap(null)); shown = list.map(p => new Pin(p)); },
+                me(p) { meMarker?.setMap(null); meMarker = new Pin(p); },
+                destroy() { shown.forEach(o => o.setMap(null)); el.replaceChildren(); el.removeAttribute('style'); }
+            };
+        }
 
-                return `
-                    <div class="list-item" onclick="focusSauna(${sauna.lat}, ${sauna.lon})">
-                        <span class="list-favorite ${favClass}" onclick="event.stopPropagation(); handleToggleFavoriteList('${sauna.name.replace(/'/g, "\\'")}', this)">${favHeart}</span>
-                        <h3>${sauna.name} <span class="price-tag">${sauna.price}</span></h3>
-                        <p class="list-address">${sauna.address}</p>
-                        ${infoLine}
-                        <br style="margin-top: 8px;">
-                        ${websiteLink}
-                        <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="list-link" onclick="event.stopPropagation()">Directions</a>
+        let engine = null;
+
+        async function startMap() {
+            const el = $('#map');
+            // Google calls this when the key is wrong, restricted or out of quota
+            window.gm_authFailure = async () => {
+                console.error('Google Maps rejected the API key. Falling back to OpenFreeMap.');
+                googleLive = false;
+                engine?.destroy();
+                engine = await openEngine(el);
+                mapReady();
+                if (state.selected) renderDetail();
+            };
+            if (GOOGLE_MAPS_API_KEY) {
+                try { engine = await googleEngine(el); googleLive = true; }
+                catch (err) { console.error(err); el.replaceChildren(); }
+            }
+            engine ||= await openEngine(el);
+            mapReady();
+        }
+
+        function mapReady() {
+            engine.onZoom(drawPins);
+            $('#g-find').hidden = !googleLive;
+            if (state.me) showMe();
+            drawPins();
+            state.selected ? focusOn(state.selected, true) : fitCity(true);
+        }
+
+        // Web Mercator, so both engines can be aimed at the part of the map the sheet isn't covering
+        const project = (lat, lon, z) => {
+            const w = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180);
+            return { x: (lon + 180) / 360 * w, y: (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * w };
+        };
+        const unproject = (x, y, z) => {
+            const w = 256 * 2 ** z;
+            return { lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y / w))) * 180 / Math.PI, lon: x / w * 360 - 180 };
+        };
+
+        function openArea() {
+            const box = $('#map').getBoundingClientRect();
+            // A fully open sheet leaves no map; aim for where the half sheet will be
+            const hidden = isPhone() ? Math.max(0, box.bottom - (innerHeight - Math.min(sheetHeight(), innerHeight * .46))) : 0;
+            return { w: box.width, h: box.height - hidden, hidden };
+        }
+
+        function aim(lat, lon, z, jump) {
+            const p = project(lat, lon, z);
+            const c = unproject(p.x, p.y + openArea().hidden / 2, z);
+            engine.view(c.lat, c.lon, z, jump);
+        }
+
+        function fit(places, jump, maxZoom = 15) {
+            if (!engine || !places.length) return;
+            const pts = places.map(s => project(s.pinLat, s.pinLon, 0));
+            const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+            const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+            const { w, h } = openArea();
+            const room = Math.min(Math.max(w - 90, 60) / Math.max(x1 - x0, 1e-9), Math.max(h - 100, 60) / Math.max(y1 - y0, 1e-9));
+            const c = unproject((x0 + x1) / 2, (y0 + y1) / 2, 0);
+            aim(c.lat, c.lon, Math.max(2, Math.min(maxZoom, Math.floor(Math.log2(room)))), jump);
+        }
+
+        function fitCity(jump) {
+            if (!engine) return;
+            state.city === 'world' ? aim(isPhone() ? 48 : 35, 12, 2, jump) : fit(CITIES[state.city].places, jump);
+        }
+
+        const focusOn = (s, jump) => engine && aim(s.pinLat, s.pinLon, Math.max(15, engine.zoom()), jump);
+
+        const pinEls = new Map();
+
+        function drawPins() {
+            if (!engine) return;
+            const z = engine.zoom(), groups = [];
+            for (const s of visible()) {
+                const at = project(s.pinLat, s.pinLon, z);
+                const home = s !== state.selected && groups.find(g => !g.solo && Math.hypot(g.x - at.x, g.y - at.y) < 44);
+                home ? home.items.push(s) : groups.push({ ...at, items: [s], solo: s === state.selected });
+            }
+            // Search or filters may exclude the open bathhouse; keep its pin up regardless
+            if (state.selected && !groups.some(g => g.solo)) groups.push({ items: [state.selected], solo: true });
+            pinEls.clear();
+            engine.pins(groups.map(({ items }) => {
+                const el = document.createElement('span');
+                if (items.length === 1) {
+                    const s = items[0];
+                    el.className = 'pin' + (state.visits[s.name] ? ' been' : '') + (s === state.selected ? ' sel' : '');
+                    el.innerHTML = `<svg class="drop" viewBox="0 0 34 42"><path d="M17 40C9 31 2 24 2 16a15 15 0 0130 0c0 8-7 15-15 24z"/></svg>${icon('k-' + s.kind)}`;
+                    pinEls.set(s.id, el);
+                    return { lat: s.pinLat, lon: s.pinLon, el, w: 34, h: 42, tip: true, title: s.name, top: s === state.selected, click: () => select(s) };
+                }
+                el.className = 'cluster';
+                el.textContent = items.length;
+                items.forEach(s => pinEls.set(s.id, el));
+                const mid = k => items.reduce((sum, s) => sum + s[k], 0) / items.length;
+                return { lat: mid('pinLat'), lon: mid('pinLon'), el, w: 42, h: 42, title: items.length + ' bathhouses, zoom in', click: () => fit(items, false, 17) };
+            }));
+        }
+
+        function showMe() {
+            const el = document.createElement('div');
+            el.className = 'me';
+            engine?.me({ lat: state.me.lat, lon: state.me.lon, el, w: 22, h: 22, title: 'You are here' });
+        }
+
+        function locate() {
+            const btn = $('#locate-btn');
+            return new Promise(resolve => {
+                if (!navigator.geolocation) { toast("This browser can't share your location"); return resolve(false); }
+                btn.classList.add('busy');
+                navigator.geolocation.getCurrentPosition(pos => {
+                    btn.classList.remove('busy');
+                    state.me = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+                    showMe();
+                    resolve(true);
+                }, () => {
+                    btn.classList.remove('busy');
+                    toast('Allow location access to see what’s near you');
+                    resolve(false);
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            });
+        }
+
+        // ---------- Filtering ----------
+        const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ı/g, 'i').replace(/ø/g, 'o');
+
+        function visible() {
+            const words = fold(state.q).split(/\s+/).filter(Boolean);
+            const list = CITIES[state.city].places.filter(s => {
+                if (state.kind && s.kind !== state.kind) return false;
+                if (state.saved && !state.favs.has(s.name)) return false;
+                if (state.been && !state.visits[s.name]) return false;
+                if (state.open && !openStatus(s)?.open) return false;
+                const hay = fold([s.name, s.address, s.country, s.typeName].join(' '));
+                return words.every(w => hay.includes(w));
+            });
+            return state.near && state.me
+                ? list.sort((a, b) => distance(state.me, a) - distance(state.me, b))
+                : list.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        function renderChips() {
+            const { places } = CITIES[state.city];
+            const chip = (key, label, on, ic) => `<button data-chip="${key}" aria-pressed="${on}">${ic ? icon(ic) : ''}${label}</button>`;
+            const kinds = Object.keys(KINDS).filter(k => places.some(s => s.kind === k));
+            $('#chips').innerHTML =
+                (places.some(s => s.hours) ? chip('open', 'Open now', state.open) : '') +
+                chip('near', 'Nearest', state.near) +
+                chip('saved', 'Saved', state.saved) +
+                chip('been', 'Been', state.been) +
+                (kinds.length > 1 ? kinds.map(k => chip('kind:' + k, KINDS[k].label, state.kind === k, 'k-' + k)).join('') : '');
+        }
+
+        function statusHtml(s) {
+            const st = openStatus(s);
+            if (st) return `<span class="${st.open ? 'is-open' : 'is-shut'}">${st.text}</span>`;
+            return s.hours ? `<span>${esc(s.hours)}</span>` : '';
+        }
+        const heartHtml = s => `<button class="heart" data-fav="${esc(s.id)}" aria-pressed="${state.favs.has(s.name)}" aria-label="Save ${esc(s.name)}">${icon('i-heart')}</button>`;
+
+        function renderList() {
+            const list = visible();
+            const { places, name } = CITIES[state.city];
+            $('#q').placeholder = `Search ${places.length} bathhouses`;
+            $('#q-clear').hidden = !state.q;
+            $('#list').innerHTML = list.map(s => `
+                <li class="row" data-id="${esc(s.id)}">
+                    <button class="row-main">
+                        <span class="badge ${state.visits[s.name] ? 'been' : ''}">${icon('k-' + s.kind)}</span>
+                        <span><b>${esc(s.name)}</b>
+                            <span class="meta">${s.hours ? statusHtml(s) : `<span>${esc(s.typeName)}${state.city === 'world' ? ', ' + esc(s.country) : ''}</span>`}<span>${esc(s.price)}</span>${state.me ? `<span>${km(distance(state.me, s))}</span>` : ''}</span>
+                        </span>
+                    </button>${heartHtml(s)}
+                </li>`).join('') || emptyHtml(name);
+        }
+
+        function emptyHtml(name) {
+            const others = state.q || state.kind || state.open;
+            const [head, text] = state.saved && !others ? ['Nothing saved yet', 'Tap the heart on a bathhouse to keep it here.']
+                : state.been && !others ? ['No stamps yet', 'Open a bathhouse and tap “I’ve been” to start collecting.']
+                : state.open && !state.q ? ['Everyone’s towelling off', 'None of these list hours that say they’re open now.']
+                : ['Not in the Codex', 'No match in ' + name + '.'];
+            return `<li class="empty"><strong>${head}</strong>${text}<br><button class="btn soft" data-reset>Clear filters</button></li>`;
+        }
+
+        function refresh() { renderChips(); renderList(); drawPins(); }
+
+        function resetFilters() {
+            Object.assign(state, { q: '', open: false, saved: false, been: false, kind: null });
+            $('#q').value = '';
+        }
+
+        // ---------- City ----------
+        function setCity(city) {
+            if (city === 'world' && !state.worldOpen) { $('#world-dlg').showModal(); return; }
+            state.city = city;
+            resetFilters();
+            hideDetail();
+            renderCities();
+            refresh();
+            $('#list').scrollTop = 0;
+            if (isPhone()) snap('half');
+            fitCity();
+        }
+
+        function renderCities() {
+            document.querySelectorAll('.cities button').forEach(b => {
+                b.setAttribute('aria-pressed', b.dataset.city === state.city);
+                if (b.dataset.city === 'world') {
+                    b.innerHTML = 'World' + (state.worldOpen ? '' : icon('i-lock'));
+                    b.setAttribute('aria-label', state.worldOpen ? 'World' : 'World, locked');
+                }
+            });
+        }
+
+        // ---------- Detail ----------
+        function select(s) {
+            const wasOpen = state.selected;
+            state.selected = s;
+            if (!wasOpen) history.pushState({ detail: true }, ''); // so a phone's back button returns to the list
+            $('#list-view').hidden = true;
+            $('#detail-view').hidden = false;
+            renderDetail();
+            $('#detail-view h2').focus({ preventScroll: true });
+            if (isPhone()) snap('half');
+            drawPins();
+            focusOn(s);
+            gtag('event', 'view_bathhouse', { name: s.name });
+        }
+
+        function hideDetail() {
+            const s = state.selected;
+            if (!s) return;
+            state.selected = null;
+            $('#detail-view').hidden = true;
+            $('#detail-view').innerHTML = '';
+            $('#list-view').hidden = false;
+            renderList();
+            drawPins();
+            const row = $(`[data-id="${CSS.escape(s.id)}"] .row-main`);
+            row?.focus({ preventScroll: true });
+            row?.scrollIntoView({ block: 'nearest' });
+            if (history.state?.detail) history.back();
+        }
+
+        const MODES = [['transit', 'i-transit', 'Transit'], ['walking', 'i-walk', 'Walk'], ['bicycling', 'i-bike', 'Cycle'], ['driving', 'i-car', 'Drive']];
+
+        function actionsHtml(s) {
+            const inCrawl = state.crawl.includes(s.id), been = state.visits[s.name];
+            return `<button class="btn ${been ? 'on' : 'soft'}" data-act="been" aria-pressed="${!!been}">${icon('i-check')}I’ve been</button>
+                <button class="btn ${inCrawl ? 'on' : 'soft'}" data-act="crawl" aria-pressed="${inCrawl}">${icon('i-route')}${inCrawl ? 'In your crawl' : 'Add to crawl'}</button>`;
+        }
+
+        const stampHtml = (s, fresh) => state.visits[s.name]
+            ? `<span class="stamp ${fresh ? 'fresh' : ''}">Shvitzed ${new Date(state.visits[s.name]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>` : '';
+
+        function renderDetail() {
+            const s = state.selected, st = openStatus(s), site = safeUrl(s.website);
+            $('#detail-view').innerHTML = `
+                <div class="d-bar" data-drag>
+                    <button class="back" data-act="back">${icon('i-back')}All bathhouses</button>
+                    ${heartHtml(s)}
+                </div>
+                <div class="scroll"><div class="d-body">
+                    <div class="d-head">
+                        <h2 tabindex="-1">${esc(s.name)}</h2>
+                        <div class="meta">${st ? statusHtml(s) : ''}<span>${esc(s.typeName)}</span><span>${esc(s.price)}</span>${state.me ? `<span>${km(distance(state.me, s))} away</span>` : ''}</div>
+                        <address>${esc(s.address)}</address>
+                        ${s.hours ? `<p class="quiet" id="our-hours">${esc(s.hours)}</p>` : ''}
+                        <div id="stamp">${stampHtml(s)}</div>
                     </div>
-                `;
-            }).join('');
-
-            if (sortBy === 'favorites' && sortedData.length === 0) {
-                listView.innerHTML = '<div class="list-item"><p style="color: #6b6156; font-style: italic;">No favorites yet. Click the heart icon to add some!</p></div>';
-            }
+                    <div class="go">
+                        <h3>Get there with Google Maps</h3>
+                        <div class="modes">${MODES.map(([mode, ic, label]) => `<a href="${gDirectionsUrl(s, mode)}" target="_blank" rel="noopener">${icon(ic)}${label}</a>`).join('')}</div>
+                        <div class="acts" id="acts">${actionsHtml(s)}</div>
+                    </div>
+                    <section class="d-sec" id="google"></section>
+                    <div class="links">
+                        <a href="${gSearchUrl(s)}" target="_blank" rel="noopener">Photos and reviews on Google</a>
+                        ${site ? `<a href="${site}" target="_blank" rel="noopener">Website</a>` : ''}
+                    </div>
+                    <section class="d-sec"><h3>Community notes</h3><div id="notes"><p class="quiet">Loading notes…</p></div></section>
+                </div></div>`;
+            renderGoogle(s);
+            renderNotes(s);
         }
 
-        // Setup sort buttons
-        function setupSortButtons() {
-            const alphaBtn = document.getElementById('sort-alpha');
-            const distBtn = document.getElementById('sort-distance');
-            const openBtn = document.getElementById('sort-open');
-            const favBtn = document.getElementById('sort-favorites');
-
-            alphaBtn.onclick = () => {
-                currentSort = 'alpha';
-                updateSortButtons();
-                buildListView('alpha');
-            };
-
-            distBtn.onclick = () => {
-                if (userLat === null) {
-                    // Get location first
-                    navigator.geolocation.getCurrentPosition(
-                        (pos) => {
-                            userLat = pos.coords.latitude;
-                            userLon = pos.coords.longitude;
-                            currentSort = 'distance';
-                            updateSortButtons();
-                            buildListView('distance');
-                        },
-                        () => alert('Enable location to sort by distance')
-                    );
-                } else {
-                    currentSort = 'distance';
-                    updateSortButtons();
-                    buildListView('distance');
-                }
-            };
-
-            openBtn.onclick = () => {
-                currentSort = 'open';
-                updateSortButtons();
-                buildListView('open');
-            };
-
-            favBtn.onclick = () => {
-                currentSort = 'favorites';
-                updateSortButtons();
-                buildListView('favorites');
-            };
+        function embedGoogle(s) {
+            $('#google').innerHTML = `<iframe class="gmap" src="${gEmbedUrl(s)}" title="Google Maps: ${esc(s.name)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
         }
 
-        function updateSortButtons() {
-            document.getElementById('sort-alpha').classList.toggle('active', currentSort === 'alpha');
-            document.getElementById('sort-distance').classList.toggle('active', currentSort === 'distance');
-            document.getElementById('sort-open').classList.toggle('active', currentSort === 'open');
-            document.getElementById('sort-favorites').classList.toggle('active', currentSort === 'favorites');
+        async function renderGoogle(s) {
+            if (!googleLive) return embedGoogle(s);
+            $('#google').innerHTML = '<p class="quiet">Asking Google…</p>';
+            let p = null;
+            try { p = await googlePlace(s); } catch (err) { console.error('Places lookup failed:', err); }
+            if (state.selected !== s) return;
+            if (!p) return embedGoogle(s);
+
+            const credit = a => a ? (safeUrl(a.uri) ? `<a href="${safeUrl(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName)}</a>` : esc(a.displayName)) : '';
+            const photos = (p.photos || []).slice(0, 6), hours = p.regularOpeningHours?.weekdayDescriptions, reviews = (p.reviews || []).slice(0, 3);
+            const loc = p.location;
+            $('#google').innerHTML = `
+                <h3>From Google Maps</h3>
+                ${p.rating ? `<div class="rating"><b>${p.rating.toFixed(1)}</b><span class="stars" style="--r:${p.rating}" aria-hidden="true">★★★★★</span><span class="quiet">${(p.userRatingCount || 0).toLocaleString()} ratings</span></div>` : ''}
+                ${photos.length ? `<div class="photos">${photos.map(ph => `<figure><img src="${esc(ph.getURI({ maxHeight: 400 }))}" alt="${esc(s.name)}" loading="lazy"><figcaption>${credit(ph.authorAttributions?.[0])}</figcaption></figure>`).join('')}</div>` : ''}
+                ${hours ? `<div class="d-sec"><h3>Opening hours</h3>${hours.map(h => `<p>${esc(h)}</p>`).join('')}</div>` : ''}
+                ${reviews.length ? `<div class="d-sec"><h3>What people say</h3>${reviews.map(r => `<article class="said clip"><p>${esc(r.text)}</p><footer>${credit(r.authorAttribution)}, ${r.rating}/5, ${esc(r.relativePublishTimeDescription)}</footer></article>`).join('')}</div>` : ''}
+                <div class="links">
+                    ${safeUrl(p.googleMapsURI) ? `<a href="${safeUrl(p.googleMapsURI)}" target="_blank" rel="noopener">${esc(p.displayName)} on Google Maps</a>` : ''}
+                    ${loc ? `<a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${loc.lat()},${loc.lng()}" target="_blank" rel="noopener">Street View</a>` : ''}
+                </div>`;
+            if (hours) $('#our-hours')?.remove(); // Google's are fresher
         }
 
-        // Toggle favorite from popup
-        function handleToggleFavorite(saunaName, btn) {
-            const isFav = toggleFavorite(saunaName);
-            btn.textContent = isFav ? '♥' : '♡';
-            btn.classList.toggle('favorited', isFav);
+        // ---------- Community notes ----------
+        const sbHeaders = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY };
+
+        async function fetchNotes(name) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/notes?bathhouse_name=eq.${encodeURIComponent(name)}&order=created_at.desc`, { headers: sbHeaders });
+            if (!res.ok) throw new Error('Notes: ' + res.status);
+            return res.json();
         }
 
-        // Toggle favorite from list
-        function handleToggleFavoriteList(saunaName, el) {
-            const isFav = toggleFavorite(saunaName);
-            el.textContent = isFav ? '♥' : '♡';
-            el.classList.toggle('favorited', isFav);
-            // Rebuild list if viewing favorites
-            if (currentSort === 'favorites') {
-                buildListView('favorites');
-            }
+        async function saveNote(name, text, author) {
+            const res = await fetch(SUPABASE_URL + '/rest/v1/notes', {
+                method: 'POST',
+                headers: { ...sbHeaders, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                body: JSON.stringify({ bathhouse_name: name, note_text: text, author_name: author || 'Anonymous' })
+            });
+            if (!res.ok) throw new Error('Save note: ' + res.status);
         }
 
-        // Focus on sauna from list
-        function focusSauna(lat, lon) {
-            document.getElementById('map').style.display = 'block';
-            document.getElementById('list-container').style.display = 'none';
-            document.getElementById('map-view-btn').classList.add('active');
-            document.getElementById('list-view-btn').classList.remove('active');
-            map.setView([lat, lon], 15);
-        }
-
-        // Setup view toggle
-        function setupViewToggle() {
-            const mapBtn = document.getElementById('map-view-btn');
-            const listBtn = document.getElementById('list-view-btn');
-            const mapEl = document.getElementById('map');
-            const listEl = document.getElementById('list-container');
-
-            mapBtn.onclick = () => {
-                mapEl.style.display = 'block';
-                listEl.style.display = 'none';
-                mapBtn.classList.add('active');
-                listBtn.classList.remove('active');
-                map.invalidateSize();
-            };
-
-            listBtn.onclick = () => {
-                mapEl.style.display = 'none';
-                listEl.style.display = 'block';
-                listBtn.classList.add('active');
-                mapBtn.classList.remove('active');
-                buildListView(currentSort);
-            };
-        }
-
-        // Setup locate button
-        function setupLocateButton() {
-            const locateBtn = document.getElementById('locate-btn');
-
-            locateBtn.onclick = () => {
-                if (!navigator.geolocation) {
-                    alert('Geolocation not supported by your browser');
-                    return;
-                }
-
-                locateBtn.textContent = 'Locating...';
-
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        const lat = position.coords.latitude;
-                        const lon = position.coords.longitude;
-
-                        // Store user location globally
-                        userLat = lat;
-                        userLon = lon;
-
-                        // Switch to map view
-                        document.getElementById('map').style.display = 'block';
-                        document.getElementById('list-container').style.display = 'none';
-                        document.getElementById('map-view-btn').classList.add('active');
-                        document.getElementById('list-view-btn').classList.remove('active');
-
-                        // Remove old marker
-                        if (userMarker) {
-                            map.removeLayer(userMarker);
-                        }
-
-                        // Add user marker
-                        userMarker = L.marker([lat, lon], { icon: userIcon })
-                            .bindPopup('<div class="popup-inner"><h3>You are here</h3></div>')
-                            .addTo(map);
-
-                        map.setView([lat, lon], 13);
-                        locateBtn.textContent = 'Locate Me';
-                    },
-                    (error) => {
-                        locateBtn.textContent = 'Locate Me';
-                        alert('Unable to get your location. Please enable location access.');
-                    },
-                    { enableHighAccuracy: true, timeout: 10000 }
-                );
-            };
-        }
-
-        // Handle save note
-        async function handleSaveNote(saunaName) {
-            const saunaId = saunaName.replace(/[^a-zA-Z0-9]/g, '_');
-            const textarea = document.getElementById('note-' + saunaId);
-            const authorInput = document.getElementById('author-' + saunaId);
-            const savedMsg = document.getElementById('saved-' + saunaId);
-            const notesContainer = document.getElementById('notes-list-' + saunaId);
-
-            if (!textarea || !textarea.value.trim()) {
+        async function renderNotes(s) {
+            let notes;
+            try { notes = await fetchNotes(s.name); } catch (err) { console.error(err); }
+            if (state.selected !== s) return;
+            if (!notes) {
+                $('#notes').innerHTML = '<p class="quiet">Notes can’t be reached right now. Try again later.</p>';
                 return;
             }
-
-            const noteText = textarea.value.trim();
-            const authorName = authorInput?.value.trim() || 'Anonymous';
-
-            // Save to Supabase
-            const success = await saveNoteToSupabase(saunaName, noteText, authorName);
-
-            if (success) {
-                // Clear inputs
-                textarea.value = '';
-                if (authorInput) authorInput.value = '';
-
-                // Show success message
-                savedMsg.style.display = 'block';
-                setTimeout(() => {
-                    savedMsg.style.display = 'none';
-                }, 2000);
-
-                // Refresh notes list
-                const notes = await fetchNotes(saunaName);
-                if (notesContainer) {
-                    if (notes.length === 0) {
-                        notesContainer.innerHTML = '<p class="no-notes">No notes yet. Be the first!</p>';
-                    } else {
-                        notesContainer.innerHTML = notes.map(n => `
-                            <div class="shared-note">
-                                <p class="note-text">${n.note_text}</p>
-                                <p class="note-meta">— ${n.author_name}, ${formatDate(n.created_at)}</p>
-                            </div>
-                        `).join('');
-                    }
+            $('#notes').innerHTML = (notes.map(n => `<article class="said"><p>${esc(n.note_text)}</p><footer>${esc(n.author_name)}, ${new Date(n.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</footer></article>`).join('')
+                || '<p class="quiet">No notes yet. Be the first.</p>') + `
+                <form id="note-form">
+                    <label class="field"><span>Your note</span><textarea name="text" required placeholder="How hot? How cold? Worth the trip?"></textarea></label>
+                    <label class="field"><span>Your name (optional)</span><input name="author" autocomplete="name"></label>
+                    <button type="submit" class="btn hot">Add note</button>
+                </form>`;
+            $('#note-form').onsubmit = async e => {
+                e.preventDefault();
+                const f = e.target, btn = $('[type=submit]', f), text = f.elements.text.value.trim();
+                if (!text) return;
+                btn.disabled = true;
+                try {
+                    await saveNote(s.name, text, f.elements.author.value.trim());
+                    toast('Note added');
+                    if (state.selected === s) renderNotes(s);
+                } catch (err) {
+                    console.error(err);
+                    btn.disabled = false;
+                    toast('That note didn’t save. Try again.');
                 }
-            } else {
-                alert('Failed to save note. Please try again.');
+            };
+        }
+
+        // ---------- Saved, stamps, crawl ----------
+        function toggleFav(s, btn) {
+            const on = !state.favs.has(s.name);
+            on ? state.favs.add(s.name) : state.favs.delete(s.name);
+            store.set('shvitzFavorites', [...state.favs]);
+            btn.setAttribute('aria-pressed', on);
+            if (state.saved) { renderList(); drawPins(); }
+        }
+
+        function toggleBeen(s) {
+            const on = !state.visits[s.name];
+            on ? state.visits[s.name] = new Date().toISOString() : delete state.visits[s.name];
+            store.set('shvitzVisits', state.visits);
+            $('#acts').innerHTML = actionsHtml(s);
+            $('#acts [data-act=been]').focus({ preventScroll: true });
+            $('#stamp').innerHTML = stampHtml(s, on);
+            drawPins();
+            if (on) {
+                const all = CITIES[state.city].places, n = all.filter(p => state.visits[p.name]).length;
+                toast(`Stamped! ${n} of ${all.length} in ${CITIES[state.city].name}`);
             }
         }
 
-        // Modal functionality
-        const modal = document.getElementById('sauna-modal');
-        const addBtn = document.getElementById('add-sauna-btn');
-        const closeBtn = document.querySelector('.close');
-        const submissionType = document.getElementById('submission-type');
-        const saunaSelect = document.getElementById('existing-sauna');
-        const saunaForm = document.getElementById('sauna-form');
+        function setCrawl(ids) {
+            state.crawl = ids;
+            store.set('shvitzCrawl', ids);
+            renderCrawl();
+            if (state.selected) $('#acts').innerHTML = actionsHtml(state.selected);
+        }
 
-        // Populate dropdown
-        saunaData.forEach(sauna => {
-            const option = document.createElement('option');
-            option.value = sauna.name;
-            option.textContent = sauna.name;
-            saunaSelect.appendChild(option);
-        });
+        function toggleCrawl(s) {
+            if (state.crawl.includes(s.id)) setCrawl(state.crawl.filter(id => id !== s.id));
+            else if (state.crawl.length >= MAX_STOPS) return toast(`Google Maps takes ${MAX_STOPS} stops at most. Drop one first.`);
+            else setCrawl([...state.crawl, s.id]);
+            $('#acts [data-act=crawl]').focus({ preventScroll: true });
+        }
 
-        addBtn.onclick = () => {
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        };
+        function renderCrawl() {
+            const stops = state.crawl.map(byId), el = $('#crawl');
+            el.hidden = !stops.length;
+            el.innerHTML = !stops.length ? '' : `
+                <header><b>Your crawl (${stops.length})</b><button data-crawl-clear>Clear</button></header>
+                <ol>${stops.map((s, i) => `<li><span>${i + 1}. ${esc(s.name)}</span><button data-crawl-drop="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">${icon('i-x')}</button></li>`).join('')}</ol>
+                <a class="btn" href="${gCrawlUrl(stops)}" target="_blank" rel="noopener">${icon('i-route')}Route in Google Maps</a>`;
+        }
 
-        closeBtn.onclick = () => {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        };
+        function surprise() {
+            const pool = visible().filter(s => s !== state.selected);
+            if (!pool.length) return toast('Nothing to pick from. Clear a filter first.');
+            const fresh = pool.filter(s => !state.visits[s.name]);
+            const from = fresh.length ? fresh : pool;
+            const box = $('#map').getBoundingClientRect(), area = openArea();
+            steam(box.left + area.w / 2, box.top + area.h / 2 + 40, 18);
+            select(from[Math.floor(Math.random() * from.length)]);
+        }
 
-        // About modal
-        const aboutModal = document.getElementById('about-modal');
-        const aboutLink = document.getElementById('about-link');
-        const aboutClose = document.getElementById('about-close');
+        // ---------- Phone sheet ----------
+        const sheet = $('.sheet');
+        const snaps = () => ({ peek: 142, half: Math.round(innerHeight * .46), full: innerHeight - $('.top').offsetHeight - 16 });
+        const sheetHeight = () => snaps()[sheet.dataset.snap];
 
-        aboutLink.onclick = (e) => {
-            e.preventDefault();
-            aboutModal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        };
+        function snap(to) {
+            sheet.dataset.snap = to;
+            document.documentElement.style.setProperty('--sheet-h', sheetHeight() + 'px');
+        }
 
-        aboutClose.onclick = () => {
-            aboutModal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        };
-
-        window.onclick = (e) => {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-            if (e.target === aboutModal) {
-                aboutModal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-        };
-
-        submissionType.onchange = (e) => {
-            const type = e.target.value;
-            const saunaSelectGroup = document.getElementById('sauna-select-group');
-            const saunaNameGroup = document.getElementById('sauna-name-group');
-            const saunaAddressGroup = document.getElementById('sauna-address-group');
-            const saunaWebsiteGroup = document.getElementById('sauna-website-group');
-            const whyAddGroup = document.getElementById('why-add-group');
-            const whyDelistGroup = document.getElementById('why-delist-group');
-            const googleMapsGroup = document.getElementById('google-maps-group');
-            const reviewGroup = document.getElementById('review-group');
-            const reviewerNameGroup = document.getElementById('reviewer-name-group');
-            const reviewerEmailGroup = document.getElementById('reviewer-email-group');
-
-            // Hide all optional groups first
-            saunaSelectGroup.style.display = 'none';
-            saunaNameGroup.style.display = 'none';
-            saunaAddressGroup.style.display = 'none';
-            saunaWebsiteGroup.style.display = 'none';
-            whyAddGroup.style.display = 'none';
-            whyDelistGroup.style.display = 'none';
-            googleMapsGroup.style.display = 'none';
-            document.getElementById('sauna-name').required = false;
-            document.getElementById('sauna-address').required = false;
-
-            // Show review fields by default
-            reviewGroup.style.display = 'block';
-            reviewerNameGroup.style.display = 'block';
-            reviewerEmailGroup.style.display = 'block';
-            document.getElementById('review-text').required = true;
-
-            if (type === 'review') {
-                saunaSelectGroup.style.display = 'block';
-            } else if (type === 'new') {
-                googleMapsGroup.style.display = 'block';
-                saunaNameGroup.style.display = 'block';
-                saunaAddressGroup.style.display = 'block';
-                saunaWebsiteGroup.style.display = 'block';
-                whyAddGroup.style.display = 'block';
-                document.getElementById('sauna-name').required = true;
-                document.getElementById('sauna-address').required = true;
-                // Hide review and email for new additions
-                reviewGroup.style.display = 'none';
-                reviewerEmailGroup.style.display = 'none';
-                document.getElementById('review-text').required = false;
-            } else if (type === 'delist') {
-                saunaSelectGroup.style.display = 'block';
-                whyDelistGroup.style.display = 'block';
-                // Hide review and email for delist
-                reviewGroup.style.display = 'none';
-                reviewerEmailGroup.style.display = 'none';
-                document.getElementById('review-text').required = false;
-            }
-        };
-
-        // Google Maps link parser
-        document.getElementById('google-maps-link').addEventListener('paste', (e) => {
-            setTimeout(() => {
-                const url = e.target.value;
-                try {
-                    // Try to extract place name from Google Maps URL
-                    // Format: https://www.google.com/maps/place/Place+Name/...
-                    const placeMatch = url.match(/\/place\/([^\/]+)/);
-                    if (placeMatch) {
-                        const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
-                        document.getElementById('sauna-name').value = placeName;
-                    }
-                    // Try to extract coordinates
-                    const coordMatch = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-                    if (coordMatch) {
-                        // Could store coords for later use
-                        console.log('Coordinates:', coordMatch[1], coordMatch[2]);
-                    }
-                } catch (err) {
-                    console.log('Could not parse Google Maps URL');
+        function setupSheet() {
+            let drag = null;
+            sheet.addEventListener('pointerdown', e => {
+                if (isPhone() && e.target.closest('.grip, [data-drag]')) drag = { y: e.clientY, x: e.clientX, h: sheet.offsetHeight, lastY: e.clientY, t: e.timeStamp, v: 0, on: false, chips: !!e.target.closest('.chips') };
+            });
+            addEventListener('pointermove', e => {
+                if (!drag) return;
+                const dy = e.clientY - drag.y;
+                if (!drag.on) {
+                    if (Math.abs(dy) < 7 || (drag.chips && Math.abs(e.clientX - drag.x) > Math.abs(dy))) return;
+                    drag.on = true;
+                    sheet.classList.add('dragging');
                 }
-            }, 100);
-        });
+                drag.v = (e.clientY - drag.lastY) / Math.max(1, e.timeStamp - drag.t);
+                drag.lastY = e.clientY;
+                drag.t = e.timeStamp;
+                const { peek, full } = snaps();
+                document.documentElement.style.setProperty('--sheet-h', Math.min(full, Math.max(peek, drag.h - dy)) + 'px');
+            });
+            const end = () => {
+                if (!drag) return;
+                if (drag.on) {
+                    sheet.classList.remove('dragging');
+                    // A flick carries on in its direction; a slow drag settles at the nearest stop
+                    const aimAt = sheet.offsetHeight - drag.v * 220, s = snaps();
+                    snap(Object.keys(s).sort((a, b) => Math.abs(s[a] - aimAt) - Math.abs(s[b] - aimAt))[0]);
+                    addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
+                    setTimeout(() => dispatchEvent(new Event('click')), 0); // clear the guard if no click followed
+                }
+                drag = null;
+            };
+            addEventListener('pointerup', end);
+            addEventListener('pointercancel', end);
+            $('.grip').onclick = () => snap({ peek: 'half', half: 'full', full: 'peek' }[sheet.dataset.snap]);
+            addEventListener('resize', () => snap(sheet.dataset.snap));
+            snap('half');
+        }
 
-        saunaForm.onsubmit = (e) => {
-            e.preventDefault();
+        // ---------- Contribute ----------
+        function setupContribute() {
+            const form = $('#add-form'), f = form.elements;
+            f.existing.innerHTML = '<option value="">Choose one</option>' + [...LONDON].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option>${esc(s.name)}</option>`).join('');
+            const labels = { add: 'What makes it special?', review: 'How was it?', delist: 'Why should it go?' };
 
-            const formData = {
-                type: document.getElementById('submission-type').value,
-                existingSauna: document.getElementById('existing-sauna').value,
-                name: document.getElementById('sauna-name').value,
-                address: document.getElementById('sauna-address').value,
-                website: document.getElementById('sauna-website').value,
-                whyAdd: document.getElementById('why-add').value,
-                whyDelist: document.getElementById('why-delist').value,
-                googleMapsLink: document.getElementById('google-maps-link').value,
-                review: document.getElementById('review-text').value,
-                reviewerName: document.getElementById('reviewer-name').value || 'Anonymous',
-                reviewerEmail: document.getElementById('reviewer-email').value,
-                timestamp: new Date().toISOString()
+            const sync = () => {
+                form.querySelectorAll('[data-for]').forEach(g => {
+                    const on = g.dataset.for.split(' ').includes(f.type.value);
+                    g.hidden = !on;
+                    g.querySelectorAll('input, select').forEach(i => { i.disabled = !on; });
+                });
+                $('#why-label').textContent = labels[f.type.value];
+            };
+            form.querySelectorAll('[name=type]').forEach(r => { r.onchange = sync; });
+            sync();
+
+            f.maps.addEventListener('input', () => {
+                const url = f.maps.value, hint = $('#maps-hint'), m = url.match(/\/place\/([^/@?]+)/);
+                hint.textContent = 'Paste one and the name fills itself in.';
+                if (m) {
+                    try { f.name.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); hint.textContent = 'Got the name. Check it, then add the address.'; } catch { /* half-typed link */ }
+                } else if (/maps\.app\.goo\.gl|goo\.gl\/maps/.test(url)) {
+                    hint.textContent = 'Short links hide the name, so please type it in below. The link still gets sent.';
+                }
+            });
+
+            $('#g-find').onclick = async () => {
+                if (!f.name.value.trim()) return f.name.focus();
+                try {
+                    const p = await searchGoogle(f.name.value, ['displayName', 'formattedAddress', 'websiteURI', 'googleMapsURI']);
+                    if (!p) return toast('Google doesn’t know that one');
+                    f.name.value = p.displayName;
+                    f.address.value = p.formattedAddress || '';
+                    f.website.value = p.websiteURI || '';
+                    f.maps.value = p.googleMapsURI || '';
+                } catch (err) { console.error(err); toast('Google lookup failed. Fill it in by hand.'); }
             };
 
-            const submissions = JSON.parse(localStorage.getItem('saunaSubmissions') || '[]');
-            submissions.push(formData);
-            localStorage.setItem('saunaSubmissions', JSON.stringify(submissions));
+            let text = '';
+            form.onsubmit = e => {
+                e.preventDefault();
+                const type = f.type.value, place = type === 'add' ? f.name.value : f.existing.value;
+                text = [
+                    ...(type === 'add' ? ['Name: ' + place, 'Address: ' + f.address.value, f.website.value && 'Website: ' + f.website.value, f.maps.value && 'Google Maps: ' + f.maps.value] : ['Bathhouse: ' + place]),
+                    '', f.why.value, '', 'From: ' + (f.who.value || 'Anonymous')
+                ].filter(l => l !== false && l !== undefined).join('\n');
+                const subject = { add: 'Add', review: 'Review', delist: 'De-list' }[type] + ': ' + place;
+                location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+                form.hidden = true;
+                $('#add-done').hidden = false;
+            };
+            $('#add-copy').onclick = () => navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('Couldn’t copy. Go back and select the text.'));
+            const again = () => { form.hidden = false; $('#add-done').hidden = true; };
+            $('#add-again').onclick = again;
+            $('#add-btn').onclick = () => { if (form.hidden) { form.reset(); sync(); again(); } $('#add-dlg').showModal(); };
+        }
 
-            document.getElementById('success-msg').style.display = 'block';
-            saunaForm.reset();
+        // ---------- Wiring ----------
+        function setup() {
+            history.replaceState(null, '');
+            addEventListener('popstate', () => { if (state.selected && !history.state?.detail) hideDetail(); });
 
-            setTimeout(() => {
-                document.getElementById('success-msg').style.display = 'none';
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }, 2500);
+            $('.cities').onclick = e => { const b = e.target.closest('button'); if (b) setCity(b.dataset.city); };
+
+            $('#q').oninput = e => { state.q = e.target.value; renderList(); drawPins(); };
+            $('#q').onfocus = () => { if (isPhone()) snap('full'); };
+            $('#q-clear').onclick = () => { state.q = $('#q').value = ''; refresh(); $('#q').focus(); };
+
+            $('#chips').onclick = async e => {
+                const b = e.target.closest('button');
+                if (!b) return;
+                const key = b.dataset.chip;
+                if (key.startsWith('kind:')) state.kind = state.kind === key.slice(5) ? null : key.slice(5);
+                else if (key === 'near' && !state.near && !state.me && !await locate()) return;
+                else state[key] = !state[key];
+                const x = $('#chips').scrollLeft;
+                refresh();
+                $('#chips').scrollLeft = x;
+                $(`[data-chip="${key}"]`)?.focus({ preventScroll: true });
+                $('#list').scrollTop = 0;
+                if (key === 'near' && state.near) fit(visible().slice(0, 4));
+            };
+
+            $('#list').onclick = e => {
+                if (e.target.closest('[data-reset]')) { resetFilters(); return refresh(); }
+                const row = e.target.closest('.row'), fav = e.target.closest('.heart');
+                if (!row) return;
+                fav ? toggleFav(byId(row.dataset.id), fav) : select(byId(row.dataset.id));
+            };
+            const glow = on => e => { const row = e.target.closest?.('.row'); if (row) pinEls.get(row.dataset.id)?.classList.toggle('near', on); };
+            $('#list').addEventListener('mouseover', glow(true));
+            $('#list').addEventListener('mouseout', glow(false));
+
+            $('#detail-view').addEventListener('click', e => {
+                const s = state.selected, fav = e.target.closest('.heart'), act = e.target.closest('[data-act]')?.dataset.act;
+                if (fav) toggleFav(s, fav);
+                else if (act === 'back') hideDetail();
+                else if (act === 'been') toggleBeen(s);
+                else if (act === 'crawl') toggleCrawl(s);
+            });
+
+            $('#crawl').onclick = e => {
+                const drop = e.target.closest('[data-crawl-drop]');
+                if (drop) setCrawl(state.crawl.filter(id => id !== drop.dataset.crawlDrop));
+                else if (e.target.closest('[data-crawl-clear]')) setCrawl([]);
+            };
+
+            $('#surprise-btn').onclick = surprise;
+            $('#locate-btn').onclick = async () => {
+                if (!await locate()) return;
+                if (state.selected) renderDetail(); else renderList();
+                aim(state.me.lat, state.me.lon, 13);
+            };
+
+            $('#about-btn').onclick = () => $('#about-dlg').showModal();
+            document.querySelectorAll('dialog').forEach(d => {
+                d.addEventListener('click', e => {
+                    const r = d.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                    if (e.target.closest('[data-close]') || (e.target === d && outside)) d.close();
+                });
+            });
+            $('#world-form').onsubmit = e => {
+                e.preventDefault();
+                const input = $('#world-pw'), ok = input.value === WORLD_PASSWORD;
+                input.value = '';
+                $('#world-err').textContent = ok ? '' : 'Not that one.';
+                if (!ok) return input.focus();
+                state.worldOpen = true;
+                store.set('shvitzWorld', true);
+                $('#world-dlg').close();
+                setCity('world');
+            };
+
+            setupSheet();
+            setupContribute();
+            renderCities();
+            renderCrawl();
+            refresh();
+            startMap().catch(err => { console.error(err); toast('The map didn’t load. The list still works.'); });
+        }
+
+        // ---------- Landing page ----------
+        // The map loads behind it, so it's ready by the time anyone steps in
+        $('#enter-btn').onclick = () => {
+            $('#app').inert = false;
+            $('#door').classList.add('open');
+            setTimeout(() => $('#door').remove(), 1000);
         };
+        setup();
     </script>
 </body>
 </html>
